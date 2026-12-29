@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Raw conference media (large binary files)
+녹음/
+사진/
