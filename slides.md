@@ -10,8 +10,10 @@ size: 16:9
 ## 무엇이 바뀌고, 어떻게 설계할 것인가
 
 **AutoRAG Conference 2026 참석후기 (2026-12-14)**
-- **Part 1.** RAG 기술, 실전 경험과 현재 트렌드
-- **Part 2.** AI 환경의 변화와 핵심 특징
+- **Part 1. RAG 기술, 실전 경험과 현재 트렌드**
+  - `#Vector + Grep 하이브리드` · `#가상 폴더 DB/SQL` · `#Document Parse` · `#Studio Ontology` · `#리워드 해킹 · Stop Contract` · `#멀티모달 · Self-Correction`
+- **Part 2. AI 환경의 변화와 핵심 특징**
+  - `#9-Layer 오케스트레이션` · `#Trust Layer · MCP/A2A` · `#바이브 코딩 · 공공 AX` · `#하이퍼 워터폴 · 자동 회귀 검증` · `#비터 레슨 · 하네스 엔지니어링` · `#잠재 공간 충돌 · 덜어냄`
 
 > 실전 RAG 아키텍처·트렌드와 AI 환경의 구조적 변화
 
