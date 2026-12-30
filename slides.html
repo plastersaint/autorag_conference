@@ -657,18 +657,30 @@
           <div class="card rose-tint"><span class="kpi-label">초기 폐기 전략</span><div class="kpi-num" style="color:var(--rose); font-size:23px; margin-top:4px;">One-shot 폐기</div><p>정답 10개 얻으려 60개 한 번에 긁어오는 방식은 불가 판단</p></div>
         </div>
 
-        <div class="grid-3" style="flex:1;">
-          <div class="card rose-tint">
-            <h3 style="color:var(--rose);">1. 유사도 갭(Gap) 소멸</h3>
-            <p>모수가 11만 건으로 폭증하면 유사한 청크가 넘쳐나면서 <strong>유사도 점수 변별력 상실</strong> → 정답 청크가 Top-K 상위 후보에 아예 진입하지 못함</p>
+        <div class="grid-3" style="flex:1; gap:12px;">
+          <div class="card rose-tint" style="padding:13px 16px; gap:6px;">
+            <h3 style="color:var(--rose);">1. 유사도 갭(Gap) 소멸 &amp; 변별력 상실</h3>
+            <ul style="gap:5px;">
+              <li style="font-size:12px; line-height:1.46;"><strong>PoC vs 실전</strong>: 소규모에선 Top-K에 정답이 쉽게 걸리지만, <strong>11만 건·1,000만 청크</strong>에선 유사 문구가 폭증해 유사도 점수 간 격차(Gap)가 소멸</li>
+              <li style="font-size:12px; line-height:1.46;"><strong>Recall 붕괴</strong>: 미세한 점수 차로 정답 청크가 상위 후보군에서 탈락</li>
+              <li style="font-size:12px; line-height:1.46;"><strong>순서 상실</strong>: 벡터 검색 결과에 청크 번호(<code>#119</code>, <code>#122</code>)가 무작위로 섞여 앞뒤 문맥 복원 불가</li>
+            </ul>
           </div>
-          <div class="card rose-tint">
-            <h3 style="color:var(--rose);">2. 공통 문구 &amp; 상품명 누락</h3>
-            <p>A·B·C 금융 상품 약관 본문이 거의 같고 일부 특약만 다름. 청킹 과정에서 <strong>상품명 식별 맥락이 빠지면</strong> 벡터 검색만으로 구분 불가</p>
+          <div class="card rose-tint" style="padding:13px 16px; gap:6px;">
+            <h3 style="color:var(--rose);">2. 공통 문구(Boilerplate) &amp; 상품명 누락</h3>
+            <ul style="gap:5px;">
+              <li style="font-size:12px; line-height:1.46;"><strong>약관 구조 특성</strong>: A·B·C 상품이 서로 달라도 법정 공통 문구가 대부분을 차지하고 차이는 <strong>일부 특약·조건 몇 줄</strong>에 불과</li>
+              <li style="font-size:12px; line-height:1.46;"><strong>청킹 맥락 유실</strong>: 3,000p+ 문서를 쪼갤 때 <strong>상품명·연도 같은 식별자</strong>가 빠진 청크가 대거 발생</li>
+              <li style="font-size:12px; line-height:1.46;"><strong>교차 오답</strong>: 벡터만으로 상품 구분이 안 돼 타 상품 조항을 섞어 답하는 치명적 오류 유발</li>
+            </ul>
           </div>
-          <div class="card rose-tint">
-            <h3 style="color:var(--rose);">3. 1M Long Context의 함정</h3>
-            <p>Top-K를 크게 늘려 많이 넣을수록 노이즈가 섞여 <strong>Precision 급락</strong> → 특히 <strong>오픈 모델 환경에서는 할루시네이션 폭증</strong>으로 직결</p>
+          <div class="card rose-tint" style="padding:13px 16px; gap:6px;">
+            <h3 style="color:var(--rose);">3. Top-K 확대 &amp; 1M Long Context 함정</h3>
+            <ul style="gap:5px;">
+              <li style="font-size:12px; line-height:1.46;"><strong>흔한 오해</strong>: <em>"1M 컨텍스트 LLM이니 Top-K를 크게(예: 60개) 늘려 넉넉히 넣으면 되겠지"</em></li>
+              <li style="font-size:12px; line-height:1.46;"><strong>Precision 급락</strong>: 많이 넣을수록 유사하지만 틀린 <strong>노이즈 청크가 대거 혼입</strong>되어 정밀도 하락</li>
+              <li style="font-size:12px; line-height:1.46;"><strong>오픈 모델 치명타</strong>: 금융권 보안 제약으로 쓰는 <strong>오픈 모델</strong>에서는 낮은 Precision이 곧바로 <strong>할루시네이션 폭증</strong>으로 직결</li>
+            </ul>
           </div>
         </div>
 
