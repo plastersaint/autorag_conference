@@ -814,67 +814,71 @@
     </section>
 
     <!-- ==================== SLIDE 7 (남대현 2/2) ==================== -->
-    <section class="slide" data-title="남대현 (2/2): 업스테이지 '미리 해 두기' 4단계 & 스튜디오 온톨로지" data-time="1분 50초" data-notes="남대현 님이 제안한 업스테이지의 해법은 런타임 루프 횟수를 줄이기 위해 문서 인입 시점에 '미리 해 두기(Pre-processing)' 4단계(Document Parse 미리 읽기, Hybrid 미리 색인, 날짜·금액 등 메타데이터 미리 뽑기, Studio Ontology 미리 잇기)를 깔아두는 것입니다. 특히 모든 고객사에 FDE를 파견하는 Palantir 방식 대신, 온톨로지를 자동 생성하고 현업이 쉽게 수정하는 Studio Ontology를 검증해 멀티홉과 소형 LLM에서 큰 성능 향상을 확인했습니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="남대현 (2/2): 업스테이지 '미리 해 두기' 4단계 & 스튜디오 온톨로지" data-time="2분 20초" data-notes="남대현 님이 제안한 업스테이지의 해법은 문서 인입 시점에 '미리 해 두기' 4단계(Document Parse → Hybrid 색인 → Extract 메타데이터 표 → Studio Ontology 그래프)를 깔아두는 것입니다. 핵심은 '예쁜 온톨로지가 아니라 검색이 목표'라는 실용주의입니다. Palantir처럼 FDE가 몇 달 상주하며 설계하는 대신, LLM이 문서를 다시 읽지 않고 이미 뽑아 둔 값(Collection)으로 그래프를 자동 생성하고 사람은 고객사별 연결 규칙 3~20개만 다듬습니다. RAG 적용 방식도 매우 구체적입니다. ① 기본 검색 30개 중 하위 10개를 그래프가 찾은 청크로 교체(Swap, 단순 추가 시 토큰만 28~60% 증가)해 단 8~174ms 추가 지연으로 화학·제조 +19.4%p(41.7→61.1), 보험·손해사정 +4.0%p(51.9→55.9)를 개선했고, ② 그래프를 답변에 붙이는 대신 '찾는 길(탐색 캐시)'로 활용하자 멀티홉 20문항에서 일반 RAG 15점이 90점으로 뛰었으며, 특히 소형 모델(solar-mini 16.7→31.7 등)에서 약 2배의 성능 향상을 확인했습니다.">
+      <div class="slide-header" style="margin-bottom:9px;">
         <div>
-          <div class="kicker-row"><span class="kicker p1">Part 1 · 남대현</span><span class="kicker step-badge">2 / 2 · Pre-processing 해법</span></div>
+          <div class="kicker-row"><span class="kicker p1">Part 1 · 남대현</span><span class="kicker step-badge">2 / 2 · Pre-processing &amp; 온톨로지</span></div>
           <h1 class="slide-title">업스테이지 “미리 해 두기” 4단계 &amp; 스튜디오 온톨로지</h1>
         </div>
         <div class="speaker-pill">
           <strong>남대현</strong> · 업스테이지 Lead SA
-          <span class="talk-name">런타임 Agentic 루프를 줄이는 인입 시점 사전 처리 아키텍처</span>
+          <span class="talk-name">온톨로지 구축법 · RAG 적용 방식 · 실전 벤치마크</span>
         </div>
       </div>
-      <div class="slide-body">
-        <div class="flow-row">
-          <div class="card p1-tint" style="flex:1;">
-            <span class="kicker p1" style="width:fit-content;">① 미리 읽기</span>
-            <h3>Document Parse</h3>
-            <p>표·차트·다단 레이아웃 구조화. <strong>범용 VLM 대비 압도적 속도 &amp; 복잡 문서 정확도</strong> 검증</p>
+      <div class="slide-body" style="gap:9px;">
+        <div class="flow-row" style="flex-shrink:0;">
+          <div class="card p1-tint" style="flex:1; padding:9px 12px; gap:3px;">
+            <span class="kicker p1" style="width:fit-content; font-size:10.5px; padding:2px 8px;">① 미리 읽기</span>
+            <h3 style="font-size:13.2px;">Document Parse</h3>
+            <p style="font-size:11.3px; line-height:1.38;">표·차트·다단 구조화 (범용 VLM 대비 압도적 속도·정확도)</p>
           </div>
           <div class="flow-arrow">→</div>
-          <div class="card p1-tint" style="flex:1;">
-            <span class="kicker p1" style="width:fit-content;">② 미리 색인</span>
-            <h3>Hybrid Retrieval</h3>
-            <p><strong>Dense(의미) + Sparse(키워드)</strong> 하이브리드 기본 색인으로 한국어 동의어·정확성 보완</p>
+          <div class="card p1-tint" style="flex:1; padding:9px 12px; gap:3px;">
+            <span class="kicker p1" style="width:fit-content; font-size:10.5px; padding:2px 8px;">② 미리 색인</span>
+            <h3 style="font-size:13.2px;">Hybrid Retrieval</h3>
+            <p style="font-size:11.3px; line-height:1.38;">Dense(의미) + Sparse(키워드) 결합으로 한국어 동의어 보완</p>
           </div>
           <div class="flow-arrow">→</div>
-          <div class="card p2-tint" style="flex:1;">
-            <span class="kicker p2" style="width:fit-content;">③ 미리 뽑기</span>
-            <h3>사전 메타데이터 IE</h3>
-            <p>날짜·사용자·금액 사전 추출 → <em>"26년 11월 주말 비용 청구 금액"</em> 집계 질의 즉답</p>
+          <div class="card p2-tint" style="flex:1; padding:9px 12px; gap:3px;">
+            <span class="kicker p2" style="width:fit-content; font-size:10.5px; padding:2px 8px;">③ 미리 뽑기</span>
+            <h3 style="font-size:13.2px;">Extract → Collection</h3>
+            <p style="font-size:11.3px; line-height:1.38;">날짜·사용자·금액 사전 추출 표 축적 (집계 질의 즉답)</p>
           </div>
           <div class="flow-arrow">→</div>
-          <div class="card amber-tint" style="flex:1;">
-            <span class="kicker neutral" style="width:fit-content; background:#FEF3C7; color:#B45309;">④ 미리 잇기</span>
-            <h3>Studio Ontology</h3>
-            <p>문서 간 연결 그래프를 미리 생성해 에이전트 <strong>탐색 이터레이션·지연시간 대폭 단축</strong></p>
+          <div class="card amber-tint" style="flex:1; padding:9px 12px; gap:3px;">
+            <span class="kicker neutral" style="width:fit-content; font-size:10.5px; padding:2px 8px; background:#FEF3C7; color:#B45309;">④ 미리 잇기</span>
+            <h3 style="font-size:13.2px;">Studio Ontology</h3>
+            <p style="font-size:11.3px; line-height:1.38;">추출 값으로 문서·표를 <strong>한 그래프</strong>로 자동 연결 (에이전트 캐시)</p>
           </div>
         </div>
 
-        <div class="grid-2" style="flex:1;">
-          <div class="card">
-            <h3>Palantir FDE vs 업스테이지 실용 전략 (Auto + HITL)</h3>
-            <ul>
-              <li><strong>Palantir</strong>: FDE(전담 엔지니어)가 고객사 상주하며 한 땀 한 땀 정교한 온톨로지 구축 (이상적이나 인력·비용 한계)</li>
-              <li><strong>업스테이지</strong>: ① 먼저 <strong>온톨로지를 자동으로 '대충' 생성</strong>해 두고 ② <strong>고객사 현업 담당자가 직접</strong> 연결을 쉽게 수정·편집하는 도구 제공</li>
+        <div class="grid-2" style="flex:1; gap:12px;">
+          <div class="card" style="padding:12px 15px; gap:5px;">
+            <h3 style="font-size:13.8px;">온톨로지 구축법: “뽑아 둔 값으로 자동 생성, 사람은 규칙만 다듬기”</h3>
+            <ul style="gap:4.5px;">
+              <li style="font-size:11.8px; line-height:1.44;"><strong>구축 파이프라인</strong>: 비정형(약관·판례·사규) + 정형(엑셀·DB 표) → <code>Parse·Classify·Extract</code> → <strong>추출 결과 표(Collection)</strong> → 지식 그래프 자동 생성</li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>저비용 원리</strong>: <strong>LLM이 문서를 다시 읽지 않고</strong> 이미 뽑아 둔 값으로만 그래프를 만들어 구축 비용을 극소화</li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>Palantir FDE vs 업스테이지</strong>: FDE가 몇 달 상주하며 완벽히 설계하는 대신, 자동 생성 후 사람은 <strong>고객사별 연결 규칙 3~20개</strong>만 다듬음 (<em>"예쁜 온톨로지가 아니라 검색이 목표"</em>)</li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>필수 조건</strong>: 문서 관계와 무관하게 뽑은 그래프는 효과 없음 → <strong>도메인 지식 기반 연결 규칙</strong>이 핵심</li>
             </ul>
           </div>
-          <div class="card p1-tint">
-            <h3 style="color:var(--p1);">자체 벤치마크 검증 인사이트</h3>
-            <ul>
-              <li>완벽하지 않은 자동 온톨로지도 <strong>멀티홉 질의</strong>에서 뚜렷한 성능 향상</li>
-              <li>특히 <strong>소형 LLM(Small LLM)</strong>일수록 온톨로지 제공 시 성능 점프가 커 프론티어 모델과의 격차 축소 (노드 1개 추가만으로 정답률 상승)</li>
+          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
+            <h3 style="font-size:13.8px; color:var(--p1);">RAG 적용 방식 2가지 &amp; 실전 벤치마크 성과</h3>
+            <ul style="gap:4.5px;">
+              <li style="font-size:11.8px; line-height:1.44;"><strong>적용 ① 기본 RAG 하위 교체(Swap)</strong>: 상위 <strong>30개 청크 중 하위 10개</strong>를 그래프 탐색 청크로 교체(단순 덧붙이면 토큰만 28~60%↑) · 추가 지연 <strong>8~174ms</strong> → 화학·제조 <strong>+19.4%p</strong>(41.7→61.1), 보험·손해사정 <strong>+4.0%p</strong>(51.9→55.9)</li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>적용 ② ‘찾는 길(탐색 캐시)’로 활용</strong>: 그래프 사실을 답변에 붙이는 건 무효 → 놓친 문서·판 구분·인용 추적 경로로 활용해 Agentic 반복 축소</li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>멀티홉 20문항 도약</strong>: 일반 RAG <strong>15.0</strong> → 파이프라인 <strong>65.0</strong> → Agentic <strong>80.0</strong> → <strong>파이프라인+연결 90.0점</strong></li>
+              <li style="font-size:11.8px; line-height:1.44;"><strong>작은 모델일수록 약 2배 점프</strong>: <code>solar-mini</code> <strong>16.7→31.7</strong> · <code>solar-pro</code> <strong>13.3→26.7</strong> (온프렘 소형 모델에 강력)</li>
             </ul>
           </div>
         </div>
 
-        <div class="callout p1">
+        <div class="callout p1" style="padding:9px 15px; font-size:12.3px;">
           <span class="badge">CONCLUSION</span>
-          <span><em>"RAG라는 키워드가 시들해지긴 했지만, <strong>RAG는 죽지 않았다.</strong> 문서 파싱과 온톨로지로 검색을 더 잘하는 방법이 계속 진화 중이다."</em></span>
+          <span><em>"RAG는 죽지 않았다."</em> — 듬성듬성해도 <strong>그래프를 ‘찾는 길(캐시)’로 미리 그려 두면</strong> 멀티홉 정답률과 소형 모델 성능이 극적으로 올라간다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Pre-processing 4단계 &amp; Studio Ontology</span><span>7 / 25</span></div>
+      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Studio Ontology 구축·적용 &amp; 벤치마크</span><span>7 / 25</span></div>
     </section>
 
     <!-- ==================== SLIDE 8 (정철현 1/2) ==================== -->
