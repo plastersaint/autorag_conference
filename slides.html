@@ -913,9 +913,15 @@
           </div>
         </div>
 
-        <div class="callout p1">
-          <span class="badge">PRINCIPLE</span>
-          <span><strong>튜닝 순서의 전환:</strong> 먼저 <strong>Context Recall 100%</strong>를 확보한 뒤, 한 번에 많이 말고 <strong>조금씩 정확히 가져와 Precision을 극대화</strong>한다.</span>
+        <div class="callout p1" style="flex-direction:column; align-items:stretch; gap:5px; padding:10px 16px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="badge">PRINCIPLE</span>
+            <span style="font-size:12.6px;"><strong>튜닝 순서의 전환:</strong> 먼저 <strong>Context Recall 100%</strong>를 확보한 뒤, 한 번에 많이 말고 <strong>조금씩 정확히 가져와 Precision을 극대화</strong>한다.</span>
+          </div>
+          <div style="display:flex; gap:14px; font-size:11.3px; line-height:1.4; color:#CCFBF1; padding-top:5px; border-top:1px solid rgba(255,255,255,0.16);">
+            <span style="flex:1.35;"><strong style="color:#FFFFFF;">• Context Recall (재현율)이란?</strong> 정답 작성에 필요한 <strong>전체 근거 청크 중 검색기가 누락 없이 찾아낸 비율</strong>(찾은 정답 근거 ÷ 전체 필수 근거). 100%가 아니면 LLM이 아무리 좋아도 답을 못 만들어 <strong>가장 먼저 확보할 필수 조건</strong></span>
+            <span style="flex:0.85; border-left:1px solid rgba(255,255,255,0.18); padding-left:12px;"><strong style="color:#FFFFFF;">• Context Precision (정밀도)이란?</strong> LLM에 투입한 청크 중 <strong>실제 정답 근거의 비중</strong>(노이즈 최소화 → 오픈 모델 환각 억제)</span>
+          </div>
         </div>
       </div>
       <div class="slide-footer"><span>Part 1. 이경록 (1/2) — 대규모 금융권 RAG 문제 진단</span><span>4 / 25</span></div>
