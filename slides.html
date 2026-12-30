@@ -792,6 +792,145 @@
     border-radius: 5px;
   }
 
+  /* Slide 11 stacked 9-layer tower (L1 bottom -> L9 top) */
+  .s11-stack-wrap {
+    flex: 1;
+    display: flex;
+    gap: 11px;
+    min-height: 0;
+  }
+  .s11-rail {
+    width: 110px;
+    flex-shrink: 0;
+    display: grid;
+    grid-template-rows: 2fr 4fr 3fr;
+    gap: 5px;
+  }
+  .s11-tier {
+    border-radius: 9px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .s11-tier .t-arrow { font-size: 11px; opacity: 0.85; }
+  .s11-tier .t-name { font-size: 11px; letter-spacing: -0.02em; }
+  .s11-tier .t-range { font-size: 9.8px; font-weight: 700; opacity: 0.82; }
+  .s11-tier.top { background: #1E1B4B; color: #E0E7FF; border: 1px solid #312E81; }
+  .s11-tier.mid { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+  .s11-tier.base { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+
+  .s11-tower {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    min-height: 0;
+  }
+  .s11-layer {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+    min-height: 0;
+  }
+  .s11-badge {
+    width: 30px;
+    height: 21px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.6px;
+    font-weight: 850;
+    flex-shrink: 0;
+    letter-spacing: 0.01em;
+  }
+  .s11-name {
+    width: 196px;
+    flex-shrink: 0;
+    font-size: 12.2px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .s11-desc {
+    flex: 1;
+    font-size: 11.4px;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .s11-pill {
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .s11-layer.l-top {
+    background: linear-gradient(90deg, #1E1B4B 0%, #312E81 100%);
+    border-color: #4338CA;
+    color: #F8FAFC;
+    box-shadow: 0 2px 6px rgba(49, 46, 129, 0.22);
+  }
+  .s11-layer.l-top .s11-badge { background: rgba(255,255,255,0.18); color: #E0E7FF; }
+  .s11-layer.l-top .s11-desc { color: #C7D2FE; }
+  .s11-layer.l-top .s11-desc strong { color: #FFFFFF; }
+  .s11-layer.l-top .s11-pill { background: rgba(165,180,252,0.22); color: #E0E7FF; border: 1px solid rgba(199,210,254,0.35); }
+
+  .s11-layer.l-orch {
+    background: linear-gradient(90deg, #EEF2FF 0%, #E0E7FF 100%);
+    border: 1.8px solid var(--p2);
+    color: #1E1B4B;
+    box-shadow: 0 2px 5px rgba(79, 70, 229, 0.14);
+  }
+  .s11-layer.l-orch .s11-badge { background: var(--p2); color: #FFFFFF; }
+  .s11-layer.l-orch .s11-name { color: #312E81; }
+  .s11-layer.l-orch .s11-desc { color: #334155; }
+  .s11-layer.l-orch .s11-pill { background: var(--p2); color: #FFFFFF; }
+
+  .s11-layer.l-mid {
+    background: #F8FAFF;
+    border-color: #C7D2FE;
+    color: var(--text-main);
+  }
+  .s11-layer.l-mid .s11-badge { background: #E0E7FF; color: #3730A3; }
+  .s11-layer.l-mid .s11-name { color: #3730A3; }
+  .s11-layer.l-mid .s11-desc { color: var(--text-sub); }
+
+  .s11-layer.l-rag {
+    background: linear-gradient(90deg, #F0FDFA 0%, #CCFBF1 100%);
+    border: 1.8px solid var(--p1);
+    color: #0F172A;
+    box-shadow: 0 2px 5px rgba(13, 148, 136, 0.14);
+  }
+  .s11-layer.l-rag .s11-badge { background: var(--p1); color: #FFFFFF; }
+  .s11-layer.l-rag .s11-name { color: #0F766E; }
+  .s11-layer.l-rag .s11-desc { color: #134E4A; }
+  .s11-layer.l-rag .s11-pill { background: var(--p1); color: #FFFFFF; }
+
+  .s11-layer.l-base {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+    color: var(--text-main);
+  }
+  .s11-layer.l-base .s11-badge { background: #E2E8F0; color: #334155; }
+  .s11-layer.l-base .s11-desc { color: var(--text-sub); }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -1432,44 +1571,75 @@
           <div class="card" style="padding:8px 12px; gap:2px;"><span class="kpi-label">CISO 중앙 통제 (Okta 300명)</span><div class="kpi-num" style="color:var(--text-main); font-size:21px;">45~47%</div><p style="font-size:10.8px; line-height:1.32;">신원 47% · 권한 46% · 감사 45% 공백</p></div>
         </div>
 
-        <div class="grid-3" style="flex:1; gap:8px;">
-          <div class="card" style="padding:9px 12px; gap:3px;">
-            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L1</span> 컴퓨팅 인프라</h3>
-            <p style="font-size:11.2px; line-height:1.38;">GPU·클라우드·엣지 등 AI 모델과 에이전트를 구동하는 물리·연산 기반</p>
-          </div>
-          <div class="card" style="padding:9px 12px; gap:3px;">
-            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L2</span> 파운데이션 모델 (LLM)</h3>
-            <p style="font-size:11.2px; line-height:1.38;">추론·생성의 두뇌. <strong>모델 교체는 점점 쉬워져</strong> 단독 경쟁력 유지가 어려움</p>
-          </div>
-          <div class="card p1-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
-            <h3 style="font-size:12.5px; color:var(--p1);"><span class="kicker p1" style="padding:1px 7px; font-size:10px;">L3</span> 데이터·컨텍스트 (RAG·지식)</h3>
-            <p style="font-size:11.2px; line-height:1.38;"><em>앞 세션들의 무대.</em> 파싱·검색·온톨로지 기반 지식 공급 — <strong>필수 조건이나 충분 조건 아님</strong></p>
-          </div>
-
-          <div class="card p2-tint" style="padding:9px 12px; gap:3px;">
-            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L4</span> 도구 연결 (MCP·API)</h3>
-            <p style="font-size:11.2px; line-height:1.38;">사내 ERP·DB·외부 서비스에 표준 접속 (MCP 공개 서버 <strong>1만+</strong> · RAG도 도구로 편입)</p>
-          </div>
-          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
-            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L5</span> 오케스트레이션 (라우팅·검증)</h3>
-            <p style="font-size:11.2px; line-height:1.38;"><em>핵심 초점.</em> 목표 분해 후 RAG·SQL·A2A·사람 승인 라우팅, 실패 시 한도 내 재계획</p>
-          </div>
-          <div class="card" style="padding:9px 12px; gap:3px;">
-            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L6</span> 에이전트 (계획·실행·메모리)</h3>
-            <p style="font-size:11.2px; line-height:1.38;">단위 목표를 자율 실행하며 과거 수행 이력과 검증 결과를 장기 메모리에 기록</p>
+        <div class="s11-stack-wrap">
+          <div class="s11-rail">
+            <div class="s11-tier top">
+              <span class="t-arrow">▲ 최상위 가치</span>
+              <span class="t-name">신뢰 · 거버넌스</span>
+              <span class="t-range">L8 – L9</span>
+            </div>
+            <div class="s11-tier mid">
+              <span class="t-arrow">▲ 일을 끝내는 층</span>
+              <span class="t-name">실행 · 오케스트레이션</span>
+              <span class="t-range">L4 – L7</span>
+            </div>
+            <div class="s11-tier base">
+              <span class="t-arrow">▲ 기반 · 지식</span>
+              <span class="t-name">인프라 · 모델 · RAG</span>
+              <span class="t-range">L1 – L3</span>
+            </div>
           </div>
 
-          <div class="card p2-tint" style="padding:9px 12px; gap:3px;">
-            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L7</span> 멀티에이전트 협업 (A2A)</h3>
-            <p style="font-size:11.2px; line-height:1.38;">Agent Card로 역량을 알리고 법무·구매 등 <strong>전문 에이전트 간 작업 위임·협업</strong></p>
-          </div>
-          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
-            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L8</span> 신뢰·보안 (Trust Layer)</h3>
-            <p style="font-size:11.2px; line-height:1.38;">비인간 신원(DID)·Zero Trust 권한·서명된 감사 로그·에이전트 자동 정산(x402)</p>
-          </div>
-          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
-            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L9</span> 거버넌스·규제 대응</h3>
-            <p style="font-size:11.2px; line-height:1.38;">산업 규제·사내 규정을 <strong>Policy-as-Code</strong>로 강제하고 전사 리스크를 통제</p>
+          <div class="s11-tower">
+            <div class="s11-layer l-top" style="width:88%;">
+              <span class="s11-badge">L9</span>
+              <span class="s11-name">거버넌스 · 규제 대응</span>
+              <span class="s11-desc">산업 규제·사내 규정을 <strong>Policy-as-Code</strong>로 강제하고 전사 리스크 통제</span>
+              <span class="s11-pill">최상위 통제</span>
+            </div>
+            <div class="s11-layer l-top" style="width:89.5%;">
+              <span class="s11-badge">L8</span>
+              <span class="s11-name">신뢰 · 보안 (Trust Layer)</span>
+              <span class="s11-desc">비인간 신원(DID) · Zero Trust 권한 · 서명 감사 로그 · 에이전트 자동 정산(x402)</span>
+              <span class="s11-pill">핵심 가치</span>
+            </div>
+            <div class="s11-layer l-mid" style="width:91%;">
+              <span class="s11-badge">L7</span>
+              <span class="s11-name">멀티에이전트 협업 (A2A)</span>
+              <span class="s11-desc">Agent Card로 역량을 알리고 법무·구매 등 <strong>전문 에이전트 간 작업 위임·협업</strong></span>
+            </div>
+            <div class="s11-layer l-mid" style="width:92.5%;">
+              <span class="s11-badge">L6</span>
+              <span class="s11-name">에이전트 (계획·실행·메모리)</span>
+              <span class="s11-desc">단위 목표를 자율 실행하며 과거 수행 이력과 검증 결과를 장기 메모리에 기록</span>
+            </div>
+            <div class="s11-layer l-orch" style="width:94%;">
+              <span class="s11-badge">L5</span>
+              <span class="s11-name">오케스트레이션 (라우팅·검증)</span>
+              <span class="s11-desc">목표 분해 후 RAG·SQL·A2A·사람 승인 라우팅, 실패 시 한도 내 재계획</span>
+              <span class="s11-pill">핵심 초점</span>
+            </div>
+            <div class="s11-layer l-mid" style="width:95.5%;">
+              <span class="s11-badge">L4</span>
+              <span class="s11-name">도구 연결 (MCP · API)</span>
+              <span class="s11-desc">사내 ERP·DB·외부 서비스에 표준 접속 (MCP 공개 서버 <strong>1만+</strong> · RAG도 도구로 편입)</span>
+            </div>
+            <div class="s11-layer l-rag" style="width:97%;">
+              <span class="s11-badge">L3</span>
+              <span class="s11-name">데이터 · 컨텍스트 (RAG)</span>
+              <span class="s11-desc">파싱·검색·온톨로지 기반 지식 공급 — <strong>필수 조건이나 충분 조건은 아님</strong></span>
+              <span class="s11-pill">Part 1 무대</span>
+            </div>
+            <div class="s11-layer l-base" style="width:98.5%;">
+              <span class="s11-badge">L2</span>
+              <span class="s11-name">파운데이션 모델 (LLM)</span>
+              <span class="s11-desc">추론·생성의 두뇌 — <strong>모델 교체는 점점 쉬워져</strong> 단독 경쟁력 유지가 어려움</span>
+            </div>
+            <div class="s11-layer l-base" style="width:100%;">
+              <span class="s11-badge">L1</span>
+              <span class="s11-name">컴퓨팅 인프라 (Foundation)</span>
+              <span class="s11-desc">GPU·클라우드·엣지 등 AI 모델과 에이전트를 구동하는 물리·연산 기반</span>
+            </div>
           </div>
         </div>
 
