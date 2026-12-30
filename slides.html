@@ -743,8 +743,8 @@
     </section>
 
     <!-- ==================== SLIDE 6 (남대현 1/2) ==================== -->
-    <section class="slide" data-title="남대현 (1/2): 'RAG is Dead?' 논쟁과 기업 문서 4대 실패 원인" data-time="1분 50초" data-notes="남대현 님은 Claude Code가 RAG를 걷어낸 이유(하루 수천 개 PR 변경 속도, 인덱스 노후화, 운영 부담)와 반례(Cursor 대형 코드 시맨틱 서치, Claude Projects 다수 파일 시 RAG 자동 가동)를 짚으며 '언제·어떻게 찾느냐의 차이'라고 정리합니다. 반면 기업 문서에서는 ① 표·차트·엑셀 첨부 이미지 ② 150p 약관·수백MB 엑셀(여는 데 1분) ③ 한국어 동의어(연차 vs 휴가)·띄어쓰기 ④ 멀티홉 & 무한 루프 불가라는 4대 장벽 때문에 grep만으로는 실패합니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="남대현 (1/2): 'RAG is Dead?' 논쟁과 기업 문서 4대 실패 원인" data-time="2분 10초" data-notes="남대현 님은 먼저 Claude Code가 로컬 RAG를 걷어낸 세 가지 이유—① 하루 수천 개 PR이 머지되는 극도의 변경 속도, ② 인덱싱 데이터가 금방 낡는 빠른 노후화(Staleness), ③ LLM·임베딩·Vector DB를 모두 유지하는 운영 부담—를 짚습니다. 동시에 Cursor(대형 코드베이스 시맨틱 서치 병행)와 Claude Projects(파일 수백~수천 개 시 RAG 자동 가동)를 반례로 들며, 결국 '언제(런타임 vs 인입 시점), 어떻게 찾느냐의 차이'라고 정리합니다. 반면 수천만 건·복잡한 RBAC 환경의 기업 문서에서는 ① 표·차트·엑셀 첨부 이미지 등 비정형 포맷, ② 150p 보험 약관·수백 MB 엑셀(여는 데만 1분) 같은 거대 문서, ③ 부서별 용어 혼재('연차' vs '휴가')와 한국어 띄어쓰기 민감도, ④ 멀티홉 추론 및 에이전트 무한 루프의 비용·지연 한계라는 4대 원인으로 grep만으로는 실패합니다.">
+      <div class="slide-header" style="margin-bottom:10px;">
         <div>
           <div class="kicker-row"><span class="kicker p1">Part 1 · 남대현</span><span class="kicker step-badge">1 / 2 · 논쟁 &amp; 진단</span></div>
           <h1 class="slide-title">“RAG is Dead?” 논쟁과 기업 문서 4대 실패 원인</h1>
@@ -754,33 +754,47 @@
           <span class="talk-name">코드에서는 잘 통하는 grep, 왜 기업 문서에서는 안 통할까?</span>
         </div>
       </div>
-      <div class="slide-body">
-        <div class="grid-2" style="flex:0 0 auto;">
-          <div class="card">
-            <h3>Claude Code가 RAG를 걷어낸 3가지 이유</h3>
-            <ul>
-              <li><strong>극도의 변경 속도</strong>: 하루 <strong>수천 개 PR</strong> 머지 → 매번 인덱싱 공수 과다</li>
-              <li><strong>빠른 노후화(Staleness)</strong> + LLM·임베딩·Vector DB <strong>운영 부담</strong></li>
+      <div class="slide-body" style="gap:10px;">
+        <div class="grid-2" style="flex:0 0 auto; gap:12px;">
+          <div class="card" style="padding:11px 15px; gap:4px;">
+            <h3 style="font-size:13.8px;">Claude Code가 RAG를 걷어낸 3가지 이유</h3>
+            <ul style="gap:3px;">
+              <li style="font-size:11.8px; line-height:1.42;"><strong>① 극도의 변경 속도</strong>: 하루 <strong>수천 개 PR</strong>이 머지·리뷰되어 매번 Vector DB를 재인덱싱하는 공수가 과다</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>② 빠른 노후화 (Staleness)</strong>: 미리 색인해 둔 벡터 데이터가 금방 낡아 최신 코드 상태와 불일치 발생</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>③ 운영 부담 (Overhead)</strong>: LLM·임베딩·Vector DB 유지 비용 대비, 코드에선 런타임 <code>grep</code>+수정·검증 반복이 효율적</li>
             </ul>
           </div>
-          <div class="card p1-tint">
-            <h3 style="color:var(--p1);">반례 &amp; 본질: “언제, 어떻게 찾느냐의 차이”</h3>
-            <ul>
-              <li><strong>Cursor</strong>: 대형 코드베이스에선 시맨틱 서치 병행이 우수함 검증</li>
-              <li><strong>Claude Projects</strong>: 파일 수백~수천 개 유입 시 <strong>뒤에서 RAG 자동 가동</strong></li>
+          <div class="card p1-tint" style="padding:11px 15px; gap:4px;">
+            <h3 style="font-size:13.8px; color:var(--p1);">반례 &amp; 본질: “언제, 어떻게 찾느냐의 차이”</h3>
+            <ul style="gap:3px;">
+              <li style="font-size:11.8px; line-height:1.42;"><strong>Cursor 사례</strong>: 대형 코드베이스에서는 프론티어 모델도 <strong>시맨틱 서치를 병행</strong>하는 편이 우수함을 검증</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>Claude Projects</strong>: 파일 1~2개는 통째로 읽지만, <strong>수백~수천 개</strong> 유입 시 뒤에서 <strong>RAG가 자동 가동</strong></li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>핵심 관점</strong>: RAG vs <code>grep</code> 이분법이 아니라 <strong>런타임 탐색(코드) vs 인입 시점 사전 처리(기업 문서)</strong>의 선택</li>
             </ul>
           </div>
         </div>
 
-        <table class="clean-table" style="flex:1;">
+        <table class="clean-table" style="flex:1; font-size:11.9px;">
           <thead>
-            <tr><th style="width:24%;">기업 문서 실패 유형</th><th style="width:76%;">금융·보험·물류 현장 실제 사례 (수천만 건 · 부서별 RBAC 권한 분리)</th></tr>
+            <tr><th style="width:22%; padding:7px 11px;">기업 문서 실패 유형</th><th style="width:78%; padding:7px 11px;">금융·보험·물류 현장 실제 사례 (수천만 건 규모 · 인사/재무 등 부서별 RBAC 권한 분리 필수)</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>1. 읽히지 않는 비정형</strong></td><td>PDF·Excel 내 <strong>표(Table), 차트 안의 숫자</strong>, 심지어 <strong>엑셀 시트에 이미지로 첨부된 자료</strong>는 <code>grep</code> 불가</td></tr>
-            <tr><td><strong>2. 거대한 단일 문서</strong></td><td><strong>보험 약관 평균 150p</strong>, <strong>단일 Excel 수백 MB(파일 여는 데만 1분)</strong> → 청킹 기준 자체가 모호</td></tr>
-            <tr><td><strong>3. 한국어 어휘·띄어쓰기</strong></td><td>사내 문서엔 <strong>"연차"</strong>로 등록됐는데 직원이 <strong>"휴가 며칠 남았어?"</strong> 질의 시 실패 + 띄어쓰기 민감도</td></tr>
-            <tr><td><strong>4. 멀티홉 &amp; 루프 한계</strong></td><td>가입 보험→연도→해지 조건 다단계 연결 필요 / 기업은 <strong>저지연(빠른 응답)</strong> 선호 &amp; 문서에 답 없는 경우도 존재</td></tr>
+            <tr>
+              <td style="padding:7px 11px;"><strong>1. 읽히지 않는 비정형</strong><br/><span style="font-size:10.5px; color:var(--text-muted);">바이너리·표·내장 이미지</span></td>
+              <td style="padding:7px 11px;">코드는 순수 텍스트지만 기업 문서는 PDF·Excel·PPT·Word 등 포맷이 천차만별. 단순 텍스트 추출 시 <strong>표(Table) 구조와 차트(Chart) 속 수치</strong>가 파괴되며, <strong>엑셀 시트 안에 텍스트가 아닌 이미지를 붙여 둔 경우</strong>는 <code>grep</code>으로 아예 검색 불가</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 11px;"><strong>2. 거대한 단일 문서</strong><br/><span style="font-size:10.5px; color:var(--text-muted);">청킹 기준 모호 · 탐색 불가</span></td>
+              <td style="padding:7px 11px;"><strong>보험 약관은 평균 150페이지 이상</strong>, 현장에서는 <strong>엑셀 파일 1개가 수백 MB에 달해 여는 데만 1분</strong> 소요. 방대한 시트·열(Column)을 어떤 단위로 청킹할지 기준 자체가 모호하며 런타임에 통째로 열어 읽는 것은 불가능</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 11px;"><strong>3. 한국어 어휘·띄어쓰기</strong><br/><span style="font-size:10.5px; color:var(--text-muted);">부서별 용어 혼재 · 민감도</span></td>
+              <td style="padding:7px 11px;">코드는 <code>password</code>처럼 심볼이 명료하지만, 기업 문서는 작성자마다 용어가 제각각. 사내 규정엔 <strong>“연차”</strong>로만 등록됐는데 직원이 <strong>“휴가 며칠 남았어?”</strong> 질의 시 <code>grep</code> 실패 + LLM·임베딩 모두 <strong>한국어 띄어쓰기</strong> 변화에 극도로 민감</td>
+            </tr>
+            <tr>
+              <td style="padding:7px 11px;"><strong>4. 멀티홉 &amp; 루프 한계</strong><br/><span style="font-size:10.5px; color:var(--text-muted);">다단계 추적 · 저지연 요구</span></td>
+              <td style="padding:7px 11px;"><em>“가입 보험 → 가입 연도 → 해지 조건”</em>처럼 여러 문서를 잇는 <strong>멀티홉 질의</strong>는 단발 검색 불가. 그렇다고 Agentic 루프를 무한정 돌리면 <strong>비용·지연시간 폭증</strong>(기업은 저지연 선호) + <strong>애초에 문서에 답이 없는 경우</strong>도 있어 종료 기준 설정 난항</td>
+            </tr>
           </tbody>
         </table>
       </div>
