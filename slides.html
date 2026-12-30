@@ -1032,8 +1032,8 @@
     </section>
 
     <!-- ==================== SLIDE 11 (정경훈 2/2 - 미시청) ==================== -->
-    <section class="slide" data-title="정경훈 (2/2): 근본 원인을 밝히는 Self-Correction 루프 (미시청)" data-time="1분" data-notes="[미시청 세션 참고 정리] 더 주목할 점은 검색 이후의 자가 교정(Self-Correction) 추론 루프입니다. 홈캠에서 낙상 사실을 감지하는 데 그치지 않고, 에이전트가 스스로 가설을 세워 카톡 대화와 최근 변경된 혈압약 처방전을 교차 재검색함으로써 '최근 처방약 부작용 가능성'이라는 근본 원인까지 도출합니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="정경훈 (2/2): 근본 원인을 밝히는 Self-Correction 루프 (미시청)" data-time="1분 30초" data-notes="[미시청 세션 참고 정리] AutoRAG 해커톤 2026 대상작인 〈엄마, 아빠 괜찮아?〉의 진짜 차별점은 3단계 자가 교정(Self-Correction) 추론 루프입니다. 1단계에서는 Qwen VLM 전사와 비디오 임베딩 인덱스에서 낙상 요일·시각·장면을 1차 포착합니다. 2단계에서는 에이전트가 단편 사실로 답을 끝내지 않고 '단순 실수인가, 건강 이상인가?' 가설을 세워 낙상 전후의 가족 카톡(어지럼 호소), 통화 녹음, 병원 처방전(최근 혈압약 변경)을 시계열로 교차 재검색합니다. 3단계에서는 '처방 변경 → 어지럼 호소 → 낙상'이라는 인과 타임라인과 원본 근거를 묶어 가족과 의료진이 바로 행동할 수 있는 원인 리포트를 제공합니다.">
+      <div class="slide-header" style="margin-bottom:9px;">
         <div>
           <div class="kicker-row">
             <span class="kicker p1">Part 1 · 정경훈</span>
@@ -1043,40 +1043,51 @@
           <h1 class="slide-title">단순 감지를 넘어 근본 원인을 밝히는 Self-Correction 루프</h1>
         </div>
         <div class="speaker-pill is-unwatched">
-          <del class="unwatched"><strong>정경훈</strong> · 헬스케어 AI '엄마 아빠 괜찮아'</del>
+          <del class="unwatched"><strong>정경훈</strong> · '엄마, 아빠 괜찮아?' (AutoRAG 해커톤 대상)</del>
           <span class="talk-name"><del class="unwatched">멀티모달 에이전트 자가 교정(Self-Correction) 원인 추론</del></span>
         </div>
       </div>
-      <div class="slide-body">
-        <div class="flow-row" style="flex:1;">
-          <div class="card p1-tint" style="flex:1;">
+      <div class="slide-body" style="gap:9px;">
+        <div class="flow-row" style="flex:1; gap:9px;">
+          <div class="card p1-tint" style="flex:1; padding:12px 14px; gap:5px;">
             <span class="kicker p1" style="width:fit-content;">1단계 · 사실 감지</span>
-            <h3>홈캠 낙상 이벤트 포착</h3>
-            <p>비디오 임베딩·VLM 전사 인덱스에서 특정 요일·시각의 <strong>낙상 장면 사실 확인</strong></p>
-            <p style="margin-top:auto; font-size:11.5px; color:var(--text-muted);">기존 AI는 여기서 "화요일에 넘어지셨습니다"로 종료</p>
+            <h3 style="font-size:13.8px;">홈캠 낙상 이벤트 포착</h3>
+            <ul style="gap:4.5px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>1차 질의 탐색</strong>: Qwen VLM 텍스트 전사·비디오 임베딩으로 색인된 <strong>홈캠 인덱스</strong> 검색</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>이벤트 특정</strong>: 해당 주간의 낙상 발생 요일·시각·영상 장면 클립을 1차 사실로 확보</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>기존 AI의 한계</strong>: 일반 RAG·알림은 <em>"화요일에 넘어지셨습니다"</em> 단편 응답에서 종료</li>
+            </ul>
           </div>
           <div class="flow-arrow">→</div>
-          <div class="card p2-tint" style="flex:1.15;">
+          <div class="card p2-tint" style="flex:1.15; padding:12px 14px; gap:5px;">
             <span class="kicker p2" style="width:fit-content;">2단계 · Self-Correction</span>
-            <h3>교차 데이터 재검색·검증</h3>
-            <p>에이전트가 <em>"단순 실수인가, 건강 이상인가?"</em> 가설 수립 후 <strong>가족 카톡(통증·어지럼 호소)</strong>과 <strong>처방전(최근 혈압약 변경)</strong>을 스스로 교차 조회</p>
+            <h3 style="font-size:13.8px;">가설 수립 &amp; 이기종 교차 검증</h3>
+            <ul style="gap:4.5px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>자가 교정 질문</strong>: 1차 결과에 안주하지 않고 <em>"단순 실수인가, 건강·약물 이상 신호인가?"</em> 가설 수립</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>시계열 교차 재검색</strong>: AutoRAG 단일 인덱스에서 낙상 전후의 <strong>가족 카톡(어지럼 호소) · 통화 녹음 · 처방전(혈압약 변경)</strong> 조회</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>연결고리 검증</strong>: 개별 기록에선 놓치는 <em>처방 변경 → 어지럼 → 낙상</em>의 시간적 인과를 교차 확인</li>
+            </ul>
           </div>
           <div class="flow-arrow">→</div>
-          <div class="card amber-tint" style="flex:1;">
+          <div class="card amber-tint" style="flex:1; padding:12px 14px; gap:5px;">
             <span class="kicker neutral" style="width:fit-content; background:#FEF3C7; color:#B45309;">3단계 · 원인 추론</span>
-            <h3>행동 가능한 인사이트</h3>
-            <p>낙상 사실 + 근거 타임라인 + <strong>“최근 바뀐 혈압약 부작용 가능성”</strong>까지 종합해 가족·의료진에 전달</p>
+            <h3 style="font-size:13.8px;">근거 기반 행동 인사이트</h3>
+            <ul style="gap:4.5px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>근본 원인 설명</strong>: 4개 채널 단서를 종합해 <strong>“최근 바뀐 혈압약 부작용 가능성”</strong> 도출</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>근거 타임라인</strong>: 영상·카톡 발화·처방 기록 등 원본 출처를 시간순으로 묶어 신뢰성 확보</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>실질 돌봄 액션</strong>: 단순 알림을 넘어 병원 재진·처방 상담 등 가족이 즉시 대응할 리포트 제공</li>
+            </ul>
           </div>
         </div>
 
-        <div class="grid-2" style="flex:0 0 auto;">
-          <div class="card">
-            <h3>단일 모달리티 한계 돌파</h3>
-            <p>영상만 보면 '사건 알림'에 그치지만, 메신저·처방전과 결합될 때 비로소 <strong>인과관계가 설명되는 돌봄 서비스</strong>로 진화</p>
+        <div class="grid-2" style="flex:0 0 auto; gap:11px;">
+          <div class="card" style="padding:10px 14px; gap:3px;">
+            <h3 style="font-size:13.5px;">단일 모달리티 한계 돌파</h3>
+            <p style="font-size:11.8px; line-height:1.42;">영상만 보면 '사건 알림'에 그치지만, 메신저·통화·처방전과 결합될 때 비로소 <strong>인과관계가 설명되는 돌봄 서비스</strong>로 진화</p>
           </div>
-          <div class="card">
-            <h3>차세대 RAG의 방향성</h3>
-            <p>1차 검색 결과에 안주하지 않고 <strong>자가 교정(Self-Correction)으로 근거 간 모순·원인을 추적</strong>하는 추론형 RAG</p>
+          <div class="card" style="padding:10px 14px; gap:3px;">
+            <h3 style="font-size:13.5px;">차세대 RAG의 방향성</h3>
+            <p style="font-size:11.8px; line-height:1.42;">1차 검색 결과에 안주하지 않고 <strong>자가 교정(Self-Correction)으로 근거 간 모순·원인을 추적</strong>하는 추론형 RAG</p>
           </div>
         </div>
       </div>
