@@ -929,8 +929,8 @@
     </section>
 
     <!-- ==================== SLIDE 9 (정철현 2/2) ==================== -->
-    <section class="slide" data-title="정철현 (2/2): 왕복 축소 · 멈춤의 설계 · 백그라운드 파싱 → AutoRAG Agent" data-time="1분 40초" data-notes="정철현 대표님의 해결책은 세 가지입니다. ① 도구 사용/금지 규칙(코드는 grep, 문서는 전용 도구)을 사람이 명확히 정의, ② 에이전트 지연의 본질인 왕복(Round-trip)을 줄이고 답을 찾았으면 추가 grep 없이 즉시 멈추는 Stop Condition 학습, ③ 유휴 시간 백그라운드 점진 파싱 및 멀티미디어(음성·OCR)·클라우드 분리. 그 결과 4월→9월 10회 이상 헤매는 비율을 7%까지 줄였고, 남은 의미 검색 한계를 풀기 위해 AutoRAG Agent 개발로 이어졌습니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="정철현 (2/2): 왕복 축소 · 멈춤의 설계 · 백그라운드 파싱 → AutoRAG Agent" data-time="2분 10초" data-notes="이 모든 실패를 해결한 정철현 대표님의 3대 엔지니어링 처방입니다. ① 강제 규칙은 3시간 만에 깼고, 대신 도구 설명서에 언제 쓰는지(경로 모르는 파일·PDF/HWP/Office 본문)와 언제 grep·LSP가 나은지(정규식·코드 심볼·줄 번호)를 솔직히 적었더니 에이전트의 도구 선택률이 60%에서 100%로 뛰었습니다. ② 여러 검색어를 한 번에 넘기는 배치 호출로 전체 호출을 6,420회에서 2,326회(-64%)로 줄였고, 1등 결과가 나와도 다시 grep하던 습관을 끊기 위해 결과에 handoff_action=direct_use('다시 찾지 마세요') 신호와 snippet·matched_words(파일 안 열어도 1등인 이유)를 함께 넘기는 중단 계약(Stop Contract)을 설계했습니다. ③ 자주 찾는 폴더부터 빠르게 색인하고 나머지는 CPU·RAM 부담 없이 백그라운드 색인하며, OCR·음성 인식과 구글 드라이브는 기본값에서 파일명만 색인하고 내용 색인은 옵션을 켠 경우만 적용했습니다. 그 결과 10번 넘게 헤맨 비율이 57%에서 7%로 급감하고 파일당 호출 중앙값도 70% 줄었으며, 남은 의미 검색 한계를 풀기 위해 AutoRAG Agent로 이어졌습니다.">
+      <div class="slide-header" style="margin-bottom:9px;">
         <div>
           <div class="kicker-row"><span class="kicker p1">Part 1 · 정철현</span><span class="kicker step-badge">2 / 2 · 오케스트레이션 해법</span></div>
           <h1 class="slide-title">왕복 축소 · 멈춤의 설계 · 백그라운드 파싱 → AutoRAG Agent</h1>
@@ -940,46 +940,48 @@
           <span class="talk-name">시행착오에서 뽑아낸 에이전틱 RAG 엔지니어링 원칙</span>
         </div>
       </div>
-      <div class="slide-body">
-        <div class="grid-3" style="flex:1;">
-          <div class="card p1-tint">
+      <div class="slide-body" style="gap:9px;">
+        <div class="grid-3" style="flex:1; gap:11px;">
+          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
             <span class="kicker p1" style="width:fit-content;">처방 1</span>
-            <h3>도구 사용 / 금지 규칙 명시</h3>
-            <ul>
-              <li><em>"무조건 써라"</em> 푸시 폐기</li>
-              <li><strong>해야 할 것과 하지 말아야 할 경계</strong>를 개발자가 직접 규정 (코드 탐색은 <code>grep</code>, 문서 탐색은 전용 도구)</li>
-              <li>명확한 경계 부여 후 비로소 균형 작동</li>
+            <h3 style="font-size:13.8px;">강제 대신 솔직한 도구 설명</h3>
+            <ul style="gap:4px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>강제 규칙 실패</strong>: <em>"무조건 먼저 써"</em> 규칙은 3시간 만에 본인이 깸</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>적합/부적합 명시</strong>: PDF·HWP·Office·경로 미상 파일은 전용 도구, <strong>정규식·코드 심볼·줄 번호는 <code>grep</code>·LSP가 낫다</strong>고 솔직히 기술</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>결과</strong>: 에이전트 스스로 도구를 고른 비율 <strong>60% → 100%</strong></li>
             </ul>
           </div>
-          <div class="card p1-tint">
+          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
             <span class="kicker p1" style="width:fit-content;">처방 2</span>
-            <h3>왕복 축소 &amp; Stop Condition</h3>
-            <ul>
-              <li>에이전트 지연의 본질은 지능이 아니라 <strong>도구 호출 왕복(Round-trip) 횟수</strong></li>
-              <li>전용 도구가 결과를 찾았다면 <strong>추가 <code>grep</code> 없이 즉시 멈추는 종료 조건</strong>을 명시적으로 학습·지시</li>
+            <h3 style="font-size:13.8px;">왕복 축소 &amp; 중단 계약 (Stop Contract)</h3>
+            <ul style="gap:4px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>배치 검색</strong>: 검색어 여러 개를 한 번에 넘겨 후보 합산 → 551문항 전체 호출 <strong>6,420 → 2,326회 (-64%)</strong></li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>멈춤 신호 반환</strong>: 결과에 <code>handoff_action=direct_use</code> (<em>"이걸로 답하고 다시 찾지 마세요"</em>) 주입</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>근거 동봉</strong>: <code>snippet · matched_words</code>를 함께 보내 파일을 다시 열지 않고도 1등 근거를 납득시킴</li>
             </ul>
           </div>
-          <div class="card p2-tint">
+          <div class="card p2-tint" style="padding:12px 15px; gap:5px;">
             <span class="kicker p2" style="width:fit-content;">처방 3</span>
-            <h3>유휴 파싱 &amp; 리소스 분리</h3>
-            <ul>
-              <li>첫 검색 시 실시간 파싱 폐기 → <strong>PC 유휴 시간에 조금씩 사전 인덱싱</strong></li>
-              <li>3일 걸리던 <strong>멀티미디어(음성·영상·OCR)</strong>와 <strong>클라우드 드라이브</strong>는 별도 옵션으로 분리</li>
+            <h3 style="font-size:13.8px;">백그라운드 색인 &amp; 기본값 분리</h3>
+            <ul style="gap:4px;">
+              <li style="font-size:11.7px; line-height:1.43;"><strong>우선·유휴 색인</strong>: 문서·다운로드·메신저 수신 폴더부터 빠르게, 나머지는 <strong>CPU·RAM 부담 없이 백그라운드</strong> 사전 색인</li>
+              <li style="font-size:11.7px; line-height:1.43;"><strong>기능은 넣고 기본값에선 빼기</strong>: OCR·음성 인식(STT)·구글 드라이브는 <strong>기본 파일명만 색인</strong>, 본문은 승인·옵션 시에만 실행</li>
+              <li style="font-size:11.7px; line-height:1.43;"><em>"기본값은 모든 사용자가 매일 내는 비용이다"</em></li>
             </ul>
           </div>
         </div>
 
-        <div class="card dark-card" style="flex-direction:row; align-items:center; justify-content:space-between; gap:20px;">
+        <div class="card dark-card" style="padding:12px 18px; flex-direction:row; align-items:center; justify-content:space-between; gap:18px;">
           <div>
-            <div style="font-size:11.5px; color:#5EEAD4; font-weight:700;">4월 착수 → 9월 정량 성과 &amp; 진화</div>
-            <div style="font-size:17px; font-weight:800; margin-top:3px;">10회 이상 헤매는 비율 <span style="color:#5EEAD4;">7% 수준까지 절감</span> → 남은 '의미 검색' 한계가 <span style="color:#A5B4FC;">AutoRAG Agent</span> 탄생으로 직결</div>
+            <div style="font-size:16.5px; font-weight:800; line-height:1.35;">10번 넘게 헤맨 비율 <span style="color:#5EEAD4;">57% → 7%</span> · 파일당 호출 중앙값 <span style="color:#5EEAD4;">70% 절감</span></div>
+            <div style="font-size:12px; color:#CBD5E1; margin-top:3px;">“1회 실행 → 1순위 적중 → 재검색 0회” 달성 후, 남은 <strong>의미 기반(Semantic) 검색 한계</strong>가 <span style="color:#A5B4FC; font-weight:700;">AutoRAG Agent</span> 탄생으로 직결</div>
           </div>
-          <div style="font-size:12px; color:#CBD5E1; text-align:right; flex-shrink:0;">
-            <em>"그때 봤던 그거 어디 있지?"</em><br/>Semantic 검색을 푸는 전용 사서 엔진
+          <div style="font-size:11.8px; color:#CBD5E1; text-align:right; flex-shrink:0; border-left:1px solid rgba(255,255,255,0.16); padding-left:14px;">
+            <em>"그때 봤던 그거 어디 있지?"</em><br/>키워드를 넘어 의미로 찾는<br/>전용 사서 엔진으로 진화
           </div>
         </div>
 
-        <div class="callout p1">
+        <div class="callout p1" style="padding:9px 15px; font-size:12.3px;">
           <span class="badge">TAKEAWAY</span>
           <span><em>"에이전트가 내 요구대로만 행동하면 스스로 밸런스를 잡지 못한다."</em> — 바이브 코딩 시대일수록 <strong>실환경 개밥 먹기와 경계·종료 조건 검증</strong>이 필수다.</span>
         </div>
