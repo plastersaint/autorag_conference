@@ -445,6 +445,65 @@
     border: 1px solid rgba(165, 180, 252, 0.3);
     color: #E0E7FF;
   }
+  .cover-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cover-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(20, 184, 166, 0.16);
+    border: 1px solid rgba(94, 234, 212, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #5EEAD4;
+    flex-shrink: 0;
+  }
+  .cover-icon.muted {
+    background: rgba(148, 163, 184, 0.12);
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #94A3B8;
+  }
+  .cover-kw-col {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cover-kw-col li {
+    font-size: 12px;
+    font-weight: 600;
+    color: #CCFBF1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(94, 234, 212, 0.18);
+    border-radius: 8px;
+    padding: 5.5px 9px;
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cover-kw-col li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #5EEAD4;
+    flex-shrink: 0;
+  }
+  .cover-kw-col.muted li {
+    color: #94A3B8;
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+  .cover-kw-col.muted li::before {
+    background: #64748B;
+  }
 
   table.ref-table { font-size: 11.5px; }
   table.ref-table td, table.ref-table th { padding: 6px 10px; }
@@ -631,30 +690,70 @@
       <div class="hero-center">
         <div><span class="kicker dark-p1">PART 01 · 4개 세션</span></div>
         <h1 class="hero-title" style="font-size:40px;">RAG 기술, 실전 경험, 그리고 현재 트렌드</h1>
-        <p class="hero-sub">“RAG는 죽었다”는 논쟁을 넘어 —<br/>Hybrid · Pre-processing · Orchestrated · Multimodal RAG로의 진화</p>
-        <div class="flow-row" style="margin-top:6px;">
-          <div class="hero-pillar" style="flex:1; padding:14px;">
-            <div class="tag" style="color:#5EEAD4;">01 · 이경록 (S4–5)</div>
-            <h4>1,000만 청크 99%</h4>
-            <p>오픈 모델 금융권 · 가상 폴더 DB/SQL · Agentic Grep + Skill</p>
+        <p class="hero-sub" style="margin-bottom:22px;">“RAG는 죽었다”는 논쟁을 넘어 —<br/>Hybrid · Pre-processing · Orchestrated · Multimodal RAG로의 진화</p>
+        <div class="flow-row" style="gap:10px;">
+          <div class="hero-pillar" style="flex:1; padding:16px 15px; gap:8px;">
+            <div class="cover-card-top">
+              <div class="tag" style="color:#5EEAD4;">01 · 이경록 (S4–5)</div>
+              <span class="cover-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              </span>
+            </div>
+            <h4 style="font-size:16px;">1,000만 청크 99%</h4>
+            <ul class="cover-kw-col">
+              <li>Vector + Grep 하이브리드</li>
+              <li>glob 압축 · 슬라이딩 윈도우</li>
+              <li>가상 폴더 ↔ DB/SQL (0.5초)</li>
+              <li>도메인별 Markdown Skill</li>
+            </ul>
           </div>
           <div class="flow-arrow" style="color:#5EEAD4;">→</div>
-          <div class="hero-pillar" style="flex:1; padding:14px;">
-            <div class="tag" style="color:#5EEAD4;">02 · 남대현 (S6–7)</div>
-            <h4>미리 해 두기 4단계</h4>
-            <p>기업 문서 4대 실패 · Document Parse · Studio Ontology</p>
+          <div class="hero-pillar" style="flex:1; padding:16px 15px; gap:8px;">
+            <div class="cover-card-top">
+              <div class="tag" style="color:#5EEAD4;">02 · 남대현 (S6–7)</div>
+              <span class="cover-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.5 11 15.2"/><path d="M15.4 7.5 13 15.2"/><path d="M9 6h6"/></svg>
+              </span>
+            </div>
+            <h4 style="font-size:16px;">미리 해 두기 4단계</h4>
+            <ul class="cover-kw-col">
+              <li>Document Parse (표·이미지)</li>
+              <li>Extract → Collection 표</li>
+              <li>Studio Ontology (지식 그래프)</li>
+              <li>Top-K 교체 · 탐색 캐시</li>
+            </ul>
           </div>
           <div class="flow-arrow" style="color:#5EEAD4;">→</div>
-          <div class="hero-pillar" style="flex:1; padding:14px;">
-            <div class="tag" style="color:#5EEAD4;">03 · 정철현 (S8–9)</div>
-            <h4>리워드 해킹 &amp; 멈춤</h4>
-            <p>2,000만 토큰 참사 · 금지 규칙 · Stop Condition · AutoRAG Agent</p>
+          <div class="hero-pillar" style="flex:1; padding:16px 15px; gap:8px;">
+            <div class="cover-card-top">
+              <div class="tag" style="color:#5EEAD4;">03 · 정철현 (S8–9)</div>
+              <span class="cover-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+              </span>
+            </div>
+            <h4 style="font-size:16px;">리워드 해킹 &amp; 멈춤</h4>
+            <ul class="cover-kw-col">
+              <li>맨손 탐색 · 리워드 해킹 4종</li>
+              <li>솔직한 도구 적합/부적합 설명</li>
+              <li>배치 호출 · 중단 계약(Stop)</li>
+              <li>백그라운드 색인 · AutoRAG</li>
+            </ul>
           </div>
           <div class="flow-arrow" style="color:#5EEAD4;">→</div>
-          <div class="hero-pillar" style="flex:1; padding:14px; border-style:dashed; border-color:rgba(203,213,225,0.35);">
-            <div class="tag" style="color:#94A3B8;"><del class="unwatched">04 · 정경훈 (S10–11)</del></div>
-            <h4><del class="unwatched">멀티모달 &amp; 자가 교정</del></h4>
-            <p>홈캠·카톡·통화·처방전 단일 인덱스 + 약물 원인 추론</p>
+          <div class="hero-pillar" style="flex:1; padding:16px 15px; gap:8px; border-style:dashed; border-color:rgba(203,213,225,0.35);">
+            <div class="cover-card-top">
+              <div class="tag" style="color:#94A3B8;"><del class="unwatched">04 · 정경훈 (S10–11)</del></div>
+              <span class="cover-icon muted" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg>
+              </span>
+            </div>
+            <h4 style="font-size:16px;"><del class="unwatched">멀티모달 &amp; 자가 교정</del></h4>
+            <ul class="cover-kw-col muted">
+              <li>홈캠 · 카톡 · 통화 · 처방전</li>
+              <li>Qwen VLM · 비디오 임베딩</li>
+              <li>AutoRAG 단일 인덱스</li>
+              <li>Self-Correction 원인 추론</li>
+            </ul>
           </div>
         </div>
       </div>

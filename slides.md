@@ -35,10 +35,10 @@ size: 16:9
 
 ### "'RAG는 죽었다'는 논쟁을 넘어 — Hybrid · Pre-processing · Orchestrated · Multimodal RAG로"
 
-1. **이경록** *(Slide 4–5)*: 11만 건·3,000p+ 금융권 1,000만 청크, Vector + Grep + 가상 폴더 DB + Skill로 **정확도 99%** 달성기
-2. **남대현** *(Slide 6–7)*: 코드 vs 기업 문서 4대 실패 원인, **"미리 해 두기"** 4단계와 스튜디오 온톨로지
-3. **정철현** *(Slide 8–9)*: "맨손 탐색"·2,000만 토큰 소모·리워드 해킹 4종 참사 → **왕복 축소·종료 조건·AutoRAG Agent**
-4. ~~**정경훈** *(Slide 10–11 · 미시청)*~~: 홈캠·카톡·통화·처방전 단일 인덱스 통합 & **Self-Correction 원인 추론**
+1. **이경록** *(Slide 4–5)* — **1,000만 청크 99%**: `Vector + Grep 하이브리드` · `glob 압축 · 슬라이딩 윈도우` · `가상 폴더 ↔ DB/SQL (0.5초)` · `도메인별 Markdown Skill`
+2. **남대현** *(Slide 6–7)* — **미리 해 두기 4단계**: `Document Parse (표·이미지)` · `Extract → Collection 표` · `Studio Ontology (지식 그래프)` · `Top-K 교체 · 탐색 캐시`
+3. **정철현** *(Slide 8–9)* — **리워드 해킹 & 멈춤**: `맨손 탐색 · 리워드 해킹 4종` · `솔직한 도구 적합/부적합 설명` · `배치 호출 · 중단 계약(Stop)` · `백그라운드 색인 · AutoRAG`
+4. ~~**정경훈** *(Slide 10–11 · 미시청)*~~ — **멀티모달 & 자가 교정**: `홈캠 · 카톡 · 통화 · 처방전` · `Qwen VLM · 비디오 임베딩` · `AutoRAG 단일 인덱스` · `Self-Correction 원인 추론`
 
 ---
 
