@@ -51,17 +51,45 @@
     padding: 16px 22px 62px;
     position: relative;
     overflow: hidden;
+    width: 100vw;
+    height: 100vh;
   }
 
   .deck {
-    width: min(1240px, 100%);
-    aspect-ratio: 16 / 9;
-    max-height: calc(100vh - 88px);
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
     position: relative;
     border-radius: 16px;
     overflow: hidden;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
     background: var(--bg-slide);
+    transform-origin: center center;
+    transform: scale(var(--slide-scale, 1));
+    will-change: transform;
+  }
+
+  body.is-fullscreen .stage-wrap,
+  :fullscreen .stage-wrap,
+  :-webkit-full-screen .stage-wrap {
+    padding: 0;
+  }
+  body.is-fullscreen .deck,
+  :fullscreen .deck,
+  :-webkit-full-screen .deck {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  body.is-fullscreen .controls,
+  :fullscreen .controls,
+  :-webkit-full-screen .controls {
+    opacity: 0.14;
+    transition: opacity 0.2s ease;
+  }
+  body.is-fullscreen .controls:hover,
+  :fullscreen .controls:hover,
+  :-webkit-full-screen .controls:hover {
+    opacity: 1;
   }
 
   .slide {
@@ -480,7 +508,7 @@
     body { background: #FFFFFF; height: auto; overflow: visible; }
     .controls, .overview-modal, .progress-bar { display: none !important; }
     .stage-wrap { padding: 0; display: block; }
-    .deck { width: 1280px; height: auto; max-height: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+    .deck { width: 1280px; height: auto; max-height: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; transform: none !important; }
     .slide {
       position: relative;
       display: flex !important;
@@ -1816,17 +1844,34 @@
   <span class="counter" id="counter">1 / 25</span>
   <button onclick="nextSlide()">다음 →</button>
   <button onclick="toggleOverview()">목록 (O)</button>
-  <button onclick="toggleFullscreen()">전체화면 (F)</button>
+  <button id="fsBtn" onclick="toggleFullscreen()">전체화면 (F)</button>
   <button onclick="window.print()">PDF 저장</button>
 </div>
 
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
+  const deck = document.getElementById('deck');
+  const stageWrap = document.querySelector('.stage-wrap');
   const counter = document.getElementById('counter');
   const progressBar = document.getElementById('progressBar');
   const overviewModal = document.getElementById('overviewModal');
   const overviewGrid = document.getElementById('overviewGrid');
+  const fsBtn = document.getElementById('fsBtn');
   let idx = 0;
+
+  function isFullscreenActive() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+
+  function updateSlideScale() {
+    const fs = isFullscreenActive();
+    document.body.classList.toggle('is-fullscreen', fs);
+    if (fsBtn) fsBtn.textContent = fs ? '전체화면 종료 (F)' : '전체화면 (F)';
+    const availW = fs ? window.innerWidth : Math.max(320, window.innerWidth - 44);
+    const availH = fs ? window.innerHeight : Math.max(180, window.innerHeight - 78);
+    const scale = Math.min(availW / 1280, availH / 720);
+    deck.style.setProperty('--slide-scale', scale.toFixed(4));
+  }
 
   function render() {
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
@@ -1860,8 +1905,26 @@
   }
 
   function toggleFullscreen() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
+    if (!isFullscreenActive()) {
+      const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      req?.call(document.documentElement);
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      exit?.call(document);
+    }
+  }
+
+  window.addEventListener('resize', updateSlideScale);
+  document.addEventListener('fullscreenchange', () => {
+    updateSlideScale();
+    requestAnimationFrame(updateSlideScale);
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    updateSlideScale();
+    requestAnimationFrame(updateSlideScale);
+  });
+  if (typeof ResizeObserver !== 'undefined' && stageWrap) {
+    new ResizeObserver(updateSlideScale).observe(stageWrap);
   }
 
   document.addEventListener('keydown', (e) => {
@@ -1875,6 +1938,7 @@
   });
 
   render();
+  updateSlideScale();
 </script>
 </body>
 </html>
