@@ -816,8 +816,8 @@
     </section>
 
     <!-- ==================== SLIDE 5 (이경록 2/2) ==================== -->
-    <section class="slide" data-title="이경록 (2/2): 가상 폴더 DB/SQL + Agentic Grep + Skill로 99% 달성" data-time="2분 10초">
-      <div class="slide-header" style="margin-bottom:10px;">
+    <section class="slide" data-title="이경록 (2/2): 가상 폴더 DB/SQL + Agentic Grep + Skill로 99% 달성" data-time="2분 30초">
+      <div class="slide-header" style="margin-bottom:8px;">
         <div>
           <div class="kicker-row"><span class="kicker p1">Part 1 · 이경록</span><span class="kicker step-badge">2 / 2 · 아키텍처 &amp; 성과</span></div>
           <h1 class="slide-title">가상 폴더 DB/SQL + Agentic Grep + Skill로 정확도 99% 달성</h1>
@@ -827,50 +827,70 @@
           <span class="talk-name">Multi-step Agentic RAG 파이프라인 &amp; 실전 벤치마크</span>
         </div>
       </div>
-      <div class="slide-body" style="gap:10px;">
-        <div class="grid-2" style="gap:11px; flex:1;">
-          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
-            <h3><span class="kicker p1">STEP 1</span> 정형화 적재 + <code>glob</code>으로 1차 후보 범위 압축</h3>
-            <ul>
-              <li><strong>정형화 적재</strong>: 비정형 문서를 청킹·적재할 때부터 <strong>연도·상품명·문서유형</strong>을 경로·필드로 구조화 (예: <code>/2025/적금/우대적금_약관.md</code>)</li>
-              <li><strong><code>glob</code>의 역할</strong>: 11만 건 전체에 <code>Ctrl+F</code>처럼 검색하면 탐색 불가 → <strong>와일드카드 파일 경로 매칭(<code>*2025*우대적금*</code>)</strong>으로 조건에 맞는 대상 파일 목록만 먼저 걸러내 <code>grep</code> 대상 모수를 극적으로 축소</li>
+      <div class="slide-body" style="gap:9px;">
+        <div class="grid-2" style="gap:9px; flex:0 0 auto;">
+          <div class="card p1-tint" style="padding:9px 13px; gap:3px;">
+            <h3 style="font-size:13.2px;"><span class="kicker p1" style="padding:2px 8px; font-size:10.5px;">STEP 1</span> 정형화 적재 + <code>glob</code>으로 1차 후보 범위 압축</h3>
+            <ul style="gap:2.5px;">
+              <li style="font-size:11.3px; line-height:1.38;"><strong>정형화 적재</strong>: 적재 시점부터 <strong>연도·상품명·유형</strong>을 경로·필드로 구조화 (예: <code>/2025/적금/우대적금_약관.md</code>)</li>
+              <li style="font-size:11.3px; line-height:1.38;"><strong><code>glob</code>의 역할</strong>: <strong>와일드카드 경로 매칭(<code>*2025*우대적금*</code>)</strong>으로 11만 건 중 대상 파일 목록만 먼저 걸러 <code>grep</code> 모수 압축</li>
             </ul>
           </div>
-          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
-            <h3><span class="kicker p1">STEP 2</span> <code>grep_documents</code> + <code>#122</code> 앞뒤 슬라이딩 윈도우</h3>
-            <ul>
-              <li><strong>하이브리드 툴 분기</strong>: 정확한 조항·수치·고유명사는 정규식 기반 <code>grep_documents</code>, 모호한 의미 질의는 시맨틱 서치 + Query Rewriting으로 단계적 근거 수집</li>
-              <li><strong>동적 문맥 슬라이딩(<code>read</code>)</strong>: 적중 청크(<code>#122</code>) 기준 질문 의도에 따라 확장 — <em>"우대금리는?"</em>은 <code>#122</code>만, <em>"실적 필요?"</em>는 앞뒤(<code>#121</code>·<code>#123</code>)를 읽어 예외 조항 확보</li>
+          <div class="card p1-tint" style="padding:9px 13px; gap:3px;">
+            <h3 style="font-size:13.2px;"><span class="kicker p1" style="padding:2px 8px; font-size:10.5px;">STEP 2</span> <code>grep_documents</code> + <code>#122</code> 앞뒤 슬라이딩</h3>
+            <ul style="gap:2.5px;">
+              <li style="font-size:11.3px; line-height:1.38;"><strong>하이브리드 분기</strong>: 정확한 조항·수치는 정규식 <code>grep_documents</code>, 모호한 의미 질의는 시맨틱 서치 + Query Rewriting</li>
+              <li style="font-size:11.3px; line-height:1.38;"><strong>동적 슬라이딩(<code>read</code>)</strong>: <em>"우대금리는?"</em>은 <code>#122</code>만, <em>"실적 필요?"</em>는 앞뒤(<code>#121</code>·<code>#123</code>)를 읽어 예외 조항 확보</li>
             </ul>
           </div>
-          <div class="card p2-tint" style="padding:12px 15px; gap:5px;">
-            <h3><span class="kicker p2">STEP 3</span> 가상 폴더(UI) ↔ DB/SQL(엔진) 치환</h3>
-            <ul>
-              <li><strong>로컬 탐색의 한계</strong>: 실제 파일시스템 대상 <code>grep</code>은 인덱스 없는 순차 탐색이라 11만 건 기준 <strong>60초 이상 소요 및 타임아웃</strong> 빈번 발생</li>
-              <li><strong>DB 쿼리 변환</strong>: 모든 청크를 DB(커넥터)에 키워드 색인 적재 → 에이전트는 익숙한 <strong>가상 폴더(<code>glob</code>·<code>grep</code>·<code>read</code>)</strong>로 호출하되, 백엔드가 이를 <strong>SQL 쿼리로 자동 치환해 0.5~1초 이내</strong> 고속 응답</li>
+          <div class="card p2-tint" style="padding:9px 13px; gap:3px;">
+            <h3 style="font-size:13.2px;"><span class="kicker p2" style="padding:2px 8px; font-size:10.5px;">STEP 3</span> 가상 폴더(UI) ↔ DB/SQL(엔진) 치환</h3>
+            <ul style="gap:2.5px;">
+              <li style="font-size:11.3px; line-height:1.38;"><strong>로컬 한계</strong>: 실제 파일시스템 순차 <code>grep</code>은 인덱스 부재로 11만 건 대상 시 <strong>60초+ 타임아웃</strong> 발생</li>
+              <li style="font-size:11.3px; line-height:1.38;"><strong>DB 변환</strong>: 청크를 DB 키워드 색인 적재 → 에이전트의 <strong>가상 폴더(<code>glob</code>·<code>grep</code>·<code>read</code>)</strong> 호출을 <strong>SQL로 자동 변환</strong></li>
             </ul>
           </div>
-          <div class="card amber-tint" style="padding:12px 15px; gap:5px;">
-            <h3><span class="kicker neutral" style="background:#FEF3C7; color:#B45309;">STEP 4</span> 도메인별 Markdown <code>Skill</code> 지침 주입</h3>
-            <ul>
-              <li><strong>도입 배경</strong>: <code>grep_documents</code> 같은 사내 커스텀 도구는 LLM이 사전학습하지 않아 스스로 최적 호출 순서를 알기 어려움</li>
-              <li><strong>유연한 전략 분화</strong>: 금융 약관·계약 검토 등 업무별 <strong>도구 호출 순서와 검색 전략</strong>을 마크다운 <code>Skill</code> 파일로 작성 → 파인튜닝 없이 텍스트 수정만으로 즉시 유지보수</li>
+          <div class="card amber-tint" style="padding:9px 13px; gap:3px;">
+            <h3 style="font-size:13.2px;"><span class="kicker neutral" style="padding:2px 8px; font-size:10.5px; background:#FEF3C7; color:#B45309;">STEP 4</span> 도메인별 Markdown <code>Skill</code> 지침 주입</h3>
+            <ul style="gap:2.5px;">
+              <li style="font-size:11.3px; line-height:1.38;"><strong>도입 배경</strong>: 사내 커스텀 도구는 LLM이 사전학습하지 않아 스스로 최적 호출 순서를 알기 어려움</li>
+              <li style="font-size:11.3px; line-height:1.38;"><strong>전략 분화</strong>: 금융 약관·계약 검토 등 업무별 <strong>도구 호출 순서·검색 전략</strong>을 마크다운으로 주입 (수정·유지보수 용이)</li>
             </ul>
           </div>
         </div>
 
-        <div class="grid-3" style="gap:10px; flex-shrink:0;">
-          <div class="card" style="padding:9px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
-            <div><div class="kpi-label">1차: <code>grep_documents</code></div><div style="font-size:11px; color:var(--text-muted);">초기 Multi-step 도입</div></div>
-            <div class="kpi-num" style="font-size:22px; color:var(--text-main);">~85%</div>
+        <div class="grid-3" style="gap:10px; flex:1;">
+          <div class="card" style="padding:11px 14px; gap:5px;">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:5px;">
+              <span style="font-size:12.5px; font-weight:750; color:var(--text-main);">1차: <code>grep_documents</code> + Multi-step</span>
+              <span class="kpi-num" style="font-size:21px; color:var(--text-main);">~85%</span>
+            </div>
+            <ul style="gap:4px;">
+              <li style="font-size:11.2px; line-height:1.42;"><strong><code>grep_documents</code>란?</strong> 스킬이 아닌 <strong>문서 전용 검색 도구(Tool)</strong>. 정규식·정확한 문자열로 DB 청크와 번호(<code>#122</code>)를 매칭</li>
+              <li style="font-size:11.2px; line-height:1.42;"><strong>초기 Multi-step이란?</strong> 60개를 한 번에 긁는 One-shot 대신, 1차 6개 확보 → 부족분 파악·<strong>Query Rewriting</strong> → 추가 호출로 근거를 단계적 수집</li>
+            </ul>
           </div>
-          <div class="card p1-tint" style="padding:9px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
-            <div><div class="kpi-label">최종: <code>Skill</code> + 다중 도구</div><div style="font-size:11px; color:var(--p1); font-weight:700;">Recall 100% · Precision 91%</div></div>
-            <div class="kpi-num" style="font-size:22px; color:var(--p1);">정확도 99%</div>
+
+          <div class="card p1-tint" style="padding:11px 14px; gap:5px;">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid var(--p1-border); padding-bottom:5px;">
+              <span style="font-size:12.5px; font-weight:750; color:var(--p1);">최종: <code>Skill</code> + 다중 도구 고도화</span>
+              <span class="kpi-num" style="font-size:21px; color:var(--p1);">정확도 99%</span>
+            </div>
+            <ul style="gap:4px;">
+              <li style="font-size:11.2px; line-height:1.42;"><strong>구성 방식</strong>: <strong>5종 도구</strong>(<code>glob</code>·<code>grep</code>·시맨틱·<code>read</code> 슬라이딩·멀티홉)에 업무별 호출 순서를 적은 <strong>Markdown <code>Skill</code></strong>을 결합</li>
+              <li style="font-size:11.2px; line-height:1.42;"><strong>Recall 100%</strong> = 정답 근거 청크를 <strong>단 1개도 누락 없이</strong> 전부 확보 / <strong>Precision 91%</strong> = 투입 청크 중 <strong>노이즈가 9%뿐</strong> → 오픈 모델 환각 억제</li>
+            </ul>
           </div>
-          <div class="card rose-tint" style="padding:9px 14px; flex-direction:row; align-items:center; justify-content:space-between;">
-            <div><div class="kpi-label">속도 개선 / 남은 과제</div><div style="font-size:11px; color:#881337;">DB 쿼리 0.5~1초 (60초→단축)</div></div>
-            <div class="kpi-num" style="font-size:20px; color:var(--rose);">응답 ~50초</div>
+
+          <div class="card rose-tint" style="padding:11px 14px; gap:5px;">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid #FECDD3; padding-bottom:5px;">
+              <span style="font-size:12.5px; font-weight:750; color:var(--rose);">속도 개선 / 남은 과제</span>
+              <span class="kpi-num" style="font-size:20px; color:var(--rose);">응답 ~50초</span>
+            </div>
+            <ul style="gap:4px;">
+              <li style="font-size:11.2px; line-height:1.42;"><strong>DB 쿼리 0.5~1초의 의미</strong>: 에이전트가 검색 도구를 <strong>1회 호출</strong>할 때 걸리는 순수 DB 검색 시간 (로컬 파일 탐색 60초+ 타임아웃 극복)</li>
+              <li style="font-size:11.2px; line-height:1.42;"><strong>남은 과제 (~50초)</strong>: 단일 검색은 빠르지만 <strong>Multi-step 왕복(LLM 추론+다중 호출+검증)</strong>이 누적 → 즉답형 적용을 위한 레이턴시 단축 필요</li>
+            </ul>
           </div>
         </div>
       </div>
