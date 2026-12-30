@@ -692,6 +692,106 @@
   }
   .s6-desc strong { color: var(--text-main); font-weight: 750; }
 
+  /* Slide 7 ontology build & benchmark cards */
+  .s7-head {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 9px;
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+  }
+  .s7-head-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .s7-title {
+    font-size: 16px;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    color: var(--text-main);
+  }
+  .s7-title.p1 { color: #0F766E; }
+  .s7-title.p2 { color: #3730A3; }
+  .s7-sub {
+    font-size: 11.8px;
+    font-weight: 650;
+    padding: 5px 10px;
+    border-radius: 7px;
+    line-height: 1.35;
+  }
+  .s7-sub.p2 { background: #EEF2FF; color: #3730A3; border-left: 3px solid var(--p2); }
+  .s7-sub.p1 { background: #CCFBF1; color: #115E59; border-left: 3px solid var(--p1); }
+  .s7-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: center;
+  }
+  .s7-row {
+    display: grid;
+    grid-template-columns: 94px 1fr;
+    align-items: start;
+    gap: 10px;
+  }
+  .s7-chip {
+    display: inline-block;
+    text-align: center;
+    font-size: 11.2px;
+    font-weight: 800;
+    padding: 3.5px 7px;
+    border-radius: 7px;
+    line-height: 1.25;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .s7-chip.p2 { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
+  .s7-chip.p1 { background: #CCFBF1; color: #0F766E; border: 1px solid #99F6E4; }
+  .s7-text {
+    font-size: 12.6px;
+    line-height: 1.5;
+    color: #334155;
+    letter-spacing: -0.01em;
+  }
+  .s7-text strong { color: var(--text-main); font-weight: 800; }
+  .s7-bench-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .s7-bench {
+    background: #FFFFFF;
+    border: 1px solid var(--p1-border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .s7-bench-label {
+    font-size: 10.6px;
+    font-weight: 800;
+    color: var(--p1);
+    letter-spacing: 0.01em;
+  }
+  .s7-bench-val {
+    font-size: 12px;
+    line-height: 1.42;
+    color: #334155;
+  }
+  .s7-bench-val strong { color: #0F172A; font-weight: 850; }
+  .s7-pill-num {
+    display: inline-block;
+    background: #0D9488;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -1141,24 +1241,63 @@
           </div>
         </div>
 
-        <div class="grid-2" style="flex:1; gap:12px;">
-          <div class="card" style="padding:12px 15px; gap:5px;">
-            <h3 style="font-size:13.8px;">온톨로지 구축법: “뽑아 둔 값으로 자동 생성, 사람은 규칙만 다듬기”</h3>
-            <ul style="gap:4.5px;">
-              <li style="font-size:11.8px; line-height:1.44;"><strong>구축 파이프라인</strong>: 비정형(약관·판례·사규) + 정형(엑셀·DB 표) → <code>Parse·Classify·Extract</code> → <strong>추출 결과 표(Collection)</strong> → 지식 그래프 자동 생성</li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>저비용 원리</strong>: <strong>LLM이 문서를 다시 읽지 않고</strong> 이미 뽑아 둔 값으로만 그래프를 만들어 구축 비용을 극소화</li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>Palantir FDE vs 업스테이지</strong>: FDE가 몇 달 상주하며 완벽히 설계하는 대신, 자동 생성 후 사람은 <strong>고객사별 연결 규칙 3~20개</strong>만 다듬음 (<em>"예쁜 온톨로지가 아니라 검색이 목표"</em>)</li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>필수 조건</strong>: 문서 관계와 무관하게 뽑은 그래프는 효과 없음 → <strong>도메인 지식 기반 연결 규칙</strong>이 핵심</li>
-            </ul>
+        <div class="grid-2" style="flex:1; gap:13px;">
+          <div class="card p2-tint" style="padding:14px 17px; gap:10px;">
+            <div class="s7-head">
+              <div class="s7-head-top">
+                <span class="kicker p2" style="padding:2.5px 9px; font-size:10.5px;">BUILD</span>
+                <span class="s7-title p2">온톨로지 구축법</span>
+              </div>
+              <div class="s7-sub p2">“뽑아 둔 값으로 자동 생성, 사람은 연결 규칙만 다듬기”</div>
+            </div>
+            <div class="s7-list">
+              <div class="s7-row">
+                <span class="s7-chip p2">구축 흐름</span>
+                <span class="s7-text">비정형(약관·판례·사규) + 정형(엑셀·DB) → <code>Parse·Classify·Extract</code> → <strong>추출 표(Collection)</strong> → <strong>지식 그래프 자동 생성</strong></span>
+              </div>
+              <div class="s7-row">
+                <span class="s7-chip p2">저비용 원리</span>
+                <span class="s7-text"><strong>LLM이 문서를 다시 읽지 않고</strong> 이미 뽑아 둔 값만으로 그래프를 만들어 구축 비용을 극소화</span>
+              </div>
+              <div class="s7-row">
+                <span class="s7-chip p2">Palantir 대비</span>
+                <span class="s7-text">FDE 수개월 상주 설계 대신, 자동 생성 후 사람은 <strong>고객사별 연결 규칙 3~20개</strong>만 다듬음 <em>(“예쁜 온톨로지가 아니라 검색이 목표”)</em></span>
+              </div>
+              <div class="s7-row">
+                <span class="s7-chip p2">필수 조건</span>
+                <span class="s7-text">문서 관계와 무관하게 뽑은 그래프는 효과 없음 → <strong>도메인 지식 기반 연결 규칙</strong>이 성패의 핵심</span>
+              </div>
+            </div>
           </div>
-          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
-            <h3 style="font-size:13.8px; color:var(--p1);">RAG 적용 방식 2가지 &amp; 실전 벤치마크 성과</h3>
-            <ul style="gap:4.5px;">
-              <li style="font-size:11.8px; line-height:1.44;"><strong>적용 ① 기본 RAG 하위 교체(Swap)</strong>: 상위 <strong>30개 청크 중 하위 10개</strong>를 그래프 탐색 청크로 교체(단순 덧붙이면 토큰만 28~60%↑) · 추가 지연 <strong>8~174ms</strong> → 화학·제조 <strong>+19.4%p</strong>(41.7→61.1), 보험·손해사정 <strong>+4.0%p</strong>(51.9→55.9)</li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>적용 ② ‘찾는 길(탐색 캐시)’로 활용</strong>: 그래프 사실을 답변에 붙이는 건 무효 → 놓친 문서·판 구분·인용 추적 경로로 활용해 Agentic 반복 축소</li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>멀티홉 20문항 도약</strong>: 일반 RAG <strong>15.0</strong> → 파이프라인 <strong>65.0</strong> → Agentic <strong>80.0</strong> → <strong>파이프라인+연결 90.0점</strong></li>
-              <li style="font-size:11.8px; line-height:1.44;"><strong>작은 모델일수록 약 2배 점프</strong>: <code>solar-mini</code> <strong>16.7→31.7</strong> · <code>solar-pro</code> <strong>13.3→26.7</strong> (온프렘 소형 모델에 강력)</li>
-            </ul>
+
+          <div class="card p1-tint" style="padding:14px 17px; gap:10px;">
+            <div class="s7-head">
+              <div class="s7-head-top">
+                <span class="kicker p1" style="padding:2.5px 9px; font-size:10.5px;">APPLY &amp; PROOF</span>
+                <span class="s7-title p1">RAG 적용 방식 2가지 &amp; 실전 벤치마크</span>
+              </div>
+              <div class="s7-sub p1">“그래프 사실을 답변에 붙이지 말고, ‘찾는 길(탐색 캐시)’로 써라”</div>
+            </div>
+            <div class="s7-list" style="gap:9px;">
+              <div class="s7-row">
+                <span class="s7-chip p1">① 하위 교체</span>
+                <span class="s7-text">상위 <strong>30개 청크 중 하위 10개</strong>를 그래프 청크로 Swap <em>(단순 덧붙이면 토큰만 28~60%↑)</em> · 추가 지연 <strong>8~174ms</strong><br/><span style="font-size:11.6px; color:#0F766E;">↳ 화학·제조 <strong>41.7→61.1 (+19.4%p)</strong> · 보험·손해사정 <strong>51.9→55.9 (+4.0%p)</strong></span></span>
+              </div>
+              <div class="s7-row">
+                <span class="s7-chip p1">② 탐색 캐시</span>
+                <span class="s7-text">그래프 사실을 답변에 직접 넣는 건 무효 → <strong>놓친 문서 찾기·판 구분·인용 추적 경로</strong>로 활용해 Agentic 반복 축소</span>
+              </div>
+              <div class="s7-bench-box">
+                <div class="s7-bench">
+                  <span class="s7-bench-label">멀티홉 20문항 정확도 도약</span>
+                  <span class="s7-bench-val">일반 RAG <strong>15</strong> → 파이프라인 <strong>65</strong> → Agentic <strong>80</strong> → <span class="s7-pill-num">연결 적용 90.0</span></span>
+                </div>
+                <div class="s7-bench">
+                  <span class="s7-bench-label">작은 모델일수록 약 2배 점프</span>
+                  <span class="s7-bench-val"><code>solar-mini</code> <strong>16.7→31.7</strong><br/><code>solar-pro</code> <strong>13.3→26.7</strong> <em>(온프렘 강력)</em></span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
