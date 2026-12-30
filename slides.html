@@ -999,6 +999,83 @@
     color: #E0F2FE;
   }
 
+  /* Slide 12 Trust Layer CISO bar & 2x2 pillar cards */
+  .s12-ciso-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid #C7D2FE;
+    border-radius: 9px;
+    padding: 6px 8px;
+  }
+  .s12-ciso-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 4px;
+    border-right: 1px solid #E2E8F0;
+  }
+  .s12-ciso-item:last-child { border-right: none; padding-right: 0; }
+  .s12-ciso-num {
+    font-size: 16.5px;
+    font-weight: 850;
+    color: var(--p2);
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+  }
+  .s12-ciso-txt {
+    font-size: 9.6px;
+    line-height: 1.28;
+    color: var(--text-sub);
+  }
+  .s12-ciso-txt strong { color: var(--p2); font-weight: 800; }
+  .s12-trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    flex: 1;
+    min-height: 0;
+  }
+  .s12-pillar {
+    background: #FFFFFF;
+    border: 1px solid #C7D2FE;
+    border-radius: 9px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 0;
+  }
+  .s12-pillar-tag {
+    font-size: 9.2px;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    color: var(--p2);
+  }
+  .s12-pillar-title {
+    font-size: 12.2px;
+    font-weight: 850;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+  .s12-pillar-desc {
+    font-size: 10.6px;
+    line-height: 1.36;
+    color: var(--text-sub);
+  }
+  .s12-pillar-pill {
+    margin-top: auto;
+    font-size: 9.9px;
+    font-weight: 750;
+    font-family: var(--mono);
+    background: #EEF2FF;
+    color: #312E81;
+    padding: 3px 7px;
+    border-radius: 6px;
+    width: fit-content;
+  }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -1753,17 +1830,54 @@
           <p style="font-size:11.8px; color:#312E81;"><strong>핵심:</strong> RAG(L3)는 6단계 중 단 1단계에 불과하지만, <strong>그 하나가 틀리면 나머지 다섯 단계도 모두 틀린다.</strong></p>
         </div>
 
-        <div class="grid-2" style="flex:1; gap:11px; grid-template-columns:0.78fr 1.42fr;">
-          <div class="card p2-tint" style="padding:11px 14px; gap:5px;">
-            <h3 style="color:var(--p2); font-size:13.5px;">Trust Layer (L8) 4대 필러</h3>
-            <ul style="gap:5px;">
-              <li style="font-size:11.4px; line-height:1.42;"><strong>① Identity (신원)</strong>: 비인간 에이전트 검증 신원 부여 (<code>DID · VC · ERC-8004</code>)</li>
-              <li style="font-size:11.4px; line-height:1.42;"><strong>② Authorization (권한)</strong>: 위임 범위 명시·최소 권한·<strong>JIT 위임 토큰</strong> (Zero Trust)</li>
-              <li style="font-size:11.4px; line-height:1.42;"><strong>③ Audit (감사)</strong>: 누가·무엇을·왜 했는지 검증 가능하게 남긴 <strong>서명된 실행 로그</strong></li>
-              <li style="font-size:11.4px; line-height:1.42;"><strong>④ Settlement (정산)</strong>: 에이전트 간 호출·거래 자동 정산 (<code>x402</code>)</li>
-            </ul>
+        <div class="grid-2" style="flex:1; gap:11px; grid-template-columns:0.98fr 1.12fr;">
+          <div class="card p2-tint" style="padding:10px 13px; gap:6px;">
+            <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px;">
+              <h3 style="color:var(--p2); font-size:13.2px;">Trust Layer (L8) — “행동하는 순간, 과제는 신뢰다”</h3>
+              <span style="font-size:9.4px; color:var(--text-muted); flex-shrink:0;">Okta CISO 300명</span>
+            </div>
+            <div class="s12-ciso-bar">
+              <div class="s12-ciso-item">
+                <span class="s12-ciso-num">47%</span>
+                <span class="s12-ciso-txt">에이전트 위치 파악<br/><strong>→ 신원</strong></span>
+              </div>
+              <div class="s12-ciso-item">
+                <span class="s12-ciso-num">46%</span>
+                <span class="s12-ciso-txt">접근 대상 중앙 통제<br/><strong>→ 권한</strong></span>
+              </div>
+              <div class="s12-ciso-item">
+                <span class="s12-ciso-num">45%</span>
+                <span class="s12-ciso-txt">행동 승인·통제<br/><strong>→ 감사</strong></span>
+              </div>
+            </div>
+            <div class="s12-trust-grid">
+              <div class="s12-pillar">
+                <span class="s12-pillar-tag">01 · IDENTITY</span>
+                <div class="s12-pillar-title">신원</div>
+                <div class="s12-pillar-desc">모든 에이전트에 검증 가능한 신원을 부여한다</div>
+                <span class="s12-pillar-pill">DID · VC · ERC-8004</span>
+              </div>
+              <div class="s12-pillar">
+                <span class="s12-pillar-tag">02 · AUTHORIZATION</span>
+                <div class="s12-pillar-title">권한</div>
+                <div class="s12-pillar-desc">위임 범위를 명시하고 최소 권한·JIT로 연다</div>
+                <span class="s12-pillar-pill">Zero Trust · 위임 토큰</span>
+              </div>
+              <div class="s12-pillar">
+                <span class="s12-pillar-tag">03 · AUDIT</span>
+                <div class="s12-pillar-title">감사</div>
+                <div class="s12-pillar-desc">누가, 무엇을, 왜 했는지 검증 가능하게 남긴다</div>
+                <span class="s12-pillar-pill">서명된 실행 로그</span>
+              </div>
+              <div class="s12-pillar">
+                <span class="s12-pillar-tag">04 · SETTLEMENT</span>
+                <div class="s12-pillar-title">정산</div>
+                <div class="s12-pillar-desc">에이전트 간 호출과 거래를 자동으로 정산한다</div>
+                <span class="s12-pillar-pill">x402</span>
+              </div>
+            </div>
           </div>
-          <div class="card p1-tint" style="padding:11px 13px; gap:7px;">
+          <div class="card p1-tint" style="padding:10px 13px; gap:6px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
               <h3 style="color:var(--p1); font-size:13.5px;">엔터프라이즈 지능화 3단계 — Know, Act, Orchestrate</h3>
               <span style="font-size:10.3px; font-weight:750; color:#0F766E;">실행 로드맵</span>
