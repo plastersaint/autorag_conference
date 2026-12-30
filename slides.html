@@ -1112,98 +1112,134 @@
     </section>
 
     <!-- ==================== SLIDE 13 (윤석빈 1/2) ==================== -->
-    <section class="slide" data-title="윤석빈 (1/2): 'RAG는 답을 주고, 오케스트레이션은 일을 끝낸다'" data-time="1분 50초" data-notes="윤석빈 대표님은 '벡터냐 grep이냐보다 큰 질문: 찾은 다음 에이전트는 무엇을 하는가?'로 시작합니다. 기업 91%가 에이전트를 쓰지만 관리 전략은 10%뿐이고, 2027년까지 40%+ 취소 전망, 머신 ID 109:1 폭증, CISO 통제는 45~47%에 불과합니다. 협력사 계약 갱신 6단계에서 RAG는 단 1단계(검색)일 뿐이며, 나머지 5단계(조회·위임·검증·승인·기록)가 없으면 일을 끝낼 수 없습니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="윤석빈 (1/2): 엔터프라이즈 현실 진단 & 9-Layer Agentic Stack" data-time="2분 10초" data-notes="윤석빈 대표님은 '벡터냐 grep이냐보다 큰 질문: 찾은 다음 에이전트는 무엇을 하는가?'로 시작합니다. 이미 기업 91%가 에이전트를 쓰지만 관리 전략은 10%뿐이고, 2027년까지 40%+ 취소 전망, 머신:사람 ID는 109:1로 폭증하는데 CISO 중앙 통제는 45~47%에 불과합니다. 이 간극을 풀기 위해 9-Layer Agentic Stack 전체를 봐야 합니다. L1 인프라·L2 LLM(교체 용이) 위에 L3 데이터·RAG가 필수 토대로 자리하고, 그 위로 L4 도구 표준(MCP), L5 오케스트레이션(라우팅·검증), L6 에이전트(계획·메모리), L7 멀티에이전트 협업(A2A), L8 신뢰·보안(Trust Layer), L9 거버넌스·규제 대응이 쌓입니다. RAG는 사라지는 게 아니라 L3 한 층이 되며, 진짜 경쟁은 L5·L8·L9에서 벌어집니다.">
+      <div class="slide-header" style="margin-bottom:9px;">
         <div>
-          <div class="kicker-row"><span class="kicker p2">Part 2 · 윤석빈</span><span class="kicker step-badge">1 / 2 · 현실 진단</span></div>
-          <h1 class="slide-title">“RAG는 답을 주고, 오케스트레이션은 일을 끝낸다”</h1>
+          <div class="kicker-row"><span class="kicker p2">Part 2 · 윤석빈</span><span class="kicker step-badge">1 / 2 · 현실 진단 &amp; 9-Layer 스택</span></div>
+          <h1 class="slide-title">“RAG는 스택의 한 층(L3)이 된다” — 9-Layer Agentic Stack</h1>
         </div>
         <div class="speaker-pill">
           <strong>윤석빈</strong> · Trust Connector 대표 / 서강대 교수
           <span class="talk-name">답변은 잘하는데 일은 못하는 AI, 무엇이 부족할까?</span>
         </div>
       </div>
-      <div class="slide-body">
-        <div class="grid-4">
-          <div class="card rose-tint"><span class="kpi-label">도입 vs 관리 전략 (Okta 2026)</span><div class="kpi-num" style="color:var(--rose);">91% vs 10%</div><p>에이전트는 이미 들어왔으나 운영·관리 전략은 10%뿐</p></div>
-          <div class="card rose-tint"><span class="kpi-label">프로젝트 취소 전망 (Gartner)</span><div class="kpi-num" style="color:var(--rose);">40%+</div><p>비용·불분명한 가치·리스크 미통제로 2027년 말 취소 예상</p></div>
-          <div class="card amber-tint"><span class="kpi-label">머신 vs 사람 ID (Palo Alto)</span><div class="kpi-num" style="color:var(--amber);">109 : 1</div><p>가장 빠르게 폭증하는 비인간 에이전트 신원</p></div>
-          <div class="card"><span class="kpi-label">CISO 중앙 통제 (Okta 300명)</span><div class="kpi-num" style="color:var(--text-main);">45~47%</div><p>신원 47% · 권한 46% · 감사 45% — 과반수 통제 공백</p></div>
+      <div class="slide-body" style="gap:9px;">
+        <div class="grid-4" style="flex-shrink:0; gap:9px;">
+          <div class="card rose-tint" style="padding:8px 12px; gap:2px;"><span class="kpi-label">도입 vs 관리 전략 (Okta 2026)</span><div class="kpi-num" style="color:var(--rose); font-size:21px;">91% vs 10%</div><p style="font-size:10.8px; line-height:1.32;">에이전트는 도입됐으나 운영 전략은 10%</p></div>
+          <div class="card rose-tint" style="padding:8px 12px; gap:2px;"><span class="kpi-label">프로젝트 취소 전망 (Gartner)</span><div class="kpi-num" style="color:var(--rose); font-size:21px;">40%+ 취소</div><p style="font-size:10.8px; line-height:1.32;">비용·가치 불명확·리스크 미통제(2027)</p></div>
+          <div class="card amber-tint" style="padding:8px 12px; gap:2px;"><span class="kpi-label">머신 vs 사람 ID (Palo Alto)</span><div class="kpi-num" style="color:var(--amber); font-size:21px;">109 : 1</div><p style="font-size:10.8px; line-height:1.32;">가장 빠르게 폭증하는 비인간 에이전트 ID</p></div>
+          <div class="card" style="padding:8px 12px; gap:2px;"><span class="kpi-label">CISO 중앙 통제 (Okta 300명)</span><div class="kpi-num" style="color:var(--text-main); font-size:21px;">45~47%</div><p style="font-size:10.8px; line-height:1.32;">신원 47% · 권한 46% · 감사 45% 공백</p></div>
         </div>
 
-        <div class="card p2-tint" style="flex:1; justify-content:center;">
-          <h3 style="color:var(--p2);">사례 — 협력사 계약 갱신 검토 End-to-End 6단계: RAG는 단 1단계다</h3>
-          <div class="flow-row" style="margin:6px 0;">
-            <div class="card" style="flex:1; padding:10px;"><strong style="font-size:12px;">① 조회 (L4)</strong><p style="font-size:11.5px;">ERP·SQL(MCP)로 만료 계약·실적 조회</p></div>
-            <div class="flow-arrow">→</div>
-            <div class="card p1-tint" style="flex:1; padding:10px; border-width:2px;"><strong style="font-size:12px; color:var(--p1);">② 검색 (L3·RAG)</strong><p style="font-size:11.5px;">계약 원문에서 자동갱신·단가 조항 추출</p></div>
-            <div class="flow-arrow">→</div>
-            <div class="card" style="flex:1; padding:10px;"><strong style="font-size:12px;">③ 위임 (L7)</strong><p style="font-size:11.5px;">법무 에이전트(A2A)에 리스크 검토 위임</p></div>
-            <div class="flow-arrow">→</div>
-            <div class="card" style="flex:1; padding:10px;"><strong style="font-size:12px;">④ 검증 (L5)</strong><p style="font-size:11.5px;">정책 엔진으로 근거·구매 규정 검사</p></div>
-            <div class="flow-arrow">→</div>
-            <div class="card amber-tint" style="flex:1; padding:10px;"><strong style="font-size:12px; color:var(--amber);">⑤ 승인 (Human)</strong><p style="font-size:11.5px;">담당자·팀장 최종 결재 (비가역 행동 앞)</p></div>
-            <div class="flow-arrow">→</div>
-            <div class="card" style="flex:1; padding:10px;"><strong style="font-size:12px;">⑥ 기록 (L8)</strong><p style="font-size:11.5px;">주체·행위·근거를 서명 로그로 영구 기록</p></div>
+        <div class="grid-3" style="flex:1; gap:8px;">
+          <div class="card" style="padding:9px 12px; gap:3px;">
+            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L1</span> 컴퓨팅 인프라</h3>
+            <p style="font-size:11.2px; line-height:1.38;">GPU·클라우드·엣지 등 AI 모델과 에이전트를 구동하는 물리·연산 기반</p>
           </div>
-          <p style="font-size:12.5px; color:#312E81;"><strong>진단:</strong> RAG 진화 4단계(<code>Naive → Advanced/AutoRAG → Agentic → AI Orchestration</code>) — RAG는 6단계 중 하나지만, <strong>그 하나가 틀리면 나머지 다섯도 모두 틀린다.</strong></p>
+          <div class="card" style="padding:9px 12px; gap:3px;">
+            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L2</span> 파운데이션 모델 (LLM)</h3>
+            <p style="font-size:11.2px; line-height:1.38;">추론·생성의 두뇌. <strong>모델 교체는 점점 쉬워져</strong> 단독 경쟁력 유지가 어려움</p>
+          </div>
+          <div class="card p1-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
+            <h3 style="font-size:12.5px; color:var(--p1);"><span class="kicker p1" style="padding:1px 7px; font-size:10px;">L3</span> 데이터·컨텍스트 (RAG·지식)</h3>
+            <p style="font-size:11.2px; line-height:1.38;"><em>앞 세션들의 무대.</em> 파싱·검색·온톨로지 기반 지식 공급 — <strong>필수 조건이나 충분 조건 아님</strong></p>
+          </div>
+
+          <div class="card p2-tint" style="padding:9px 12px; gap:3px;">
+            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L4</span> 도구 연결 (MCP·API)</h3>
+            <p style="font-size:11.2px; line-height:1.38;">사내 ERP·DB·외부 서비스에 표준 접속 (MCP 공개 서버 <strong>1만+</strong> · RAG도 도구로 편입)</p>
+          </div>
+          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
+            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L5</span> 오케스트레이션 (라우팅·검증)</h3>
+            <p style="font-size:11.2px; line-height:1.38;"><em>핵심 초점.</em> 목표 분해 후 RAG·SQL·A2A·사람 승인 라우팅, 실패 시 한도 내 재계획</p>
+          </div>
+          <div class="card" style="padding:9px 12px; gap:3px;">
+            <h3 style="font-size:12.5px;"><span class="kicker neutral" style="padding:1px 7px; font-size:10px;">L6</span> 에이전트 (계획·실행·메모리)</h3>
+            <p style="font-size:11.2px; line-height:1.38;">단위 목표를 자율 실행하며 과거 수행 이력과 검증 결과를 장기 메모리에 기록</p>
+          </div>
+
+          <div class="card p2-tint" style="padding:9px 12px; gap:3px;">
+            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L7</span> 멀티에이전트 협업 (A2A)</h3>
+            <p style="font-size:11.2px; line-height:1.38;">Agent Card로 역량을 알리고 법무·구매 등 <strong>전문 에이전트 간 작업 위임·협업</strong></p>
+          </div>
+          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
+            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L8</span> 신뢰·보안 (Trust Layer)</h3>
+            <p style="font-size:11.2px; line-height:1.38;">비인간 신원(DID)·Zero Trust 권한·서명된 감사 로그·에이전트 자동 정산(x402)</p>
+          </div>
+          <div class="card p2-tint" style="padding:9px 12px; gap:3px; border-width:1.8px;">
+            <h3 style="font-size:12.5px; color:var(--p2);"><span class="kicker p2" style="padding:1px 7px; font-size:10px;">L9</span> 거버넌스·규제 대응</h3>
+            <p style="font-size:11.2px; line-height:1.38;">산업 규제·사내 규정을 <strong>Policy-as-Code</strong>로 강제하고 전사 리스크를 통제</p>
+          </div>
+        </div>
+
+        <div class="callout p2" style="padding:9px 15px; font-size:12.3px;">
+          <span class="badge">ARCHITECT VIEW</span>
+          <span>가치는 위층(<strong>L5 오케스트레이션 · L8 신뢰 · L9 거버넌스</strong>)으로 이동한다 — <strong>“스택 전체를 보는 사람이 아키텍트다.”</strong></span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 6단계 워크플로</span><span>13 / 25</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 9-Layer Agentic Stack</span><span>13 / 25</span></div>
     </section>
 
     <!-- ==================== SLIDE 14 (윤석빈 2/2) ==================== -->
-    <section class="slide" data-title="윤석빈 (2/2): 9-Layer 스택 · Trust Layer 4축 · Know→Act→Orchestrate" data-time="1분 50초" data-notes="윤석빈 대표님은 RAG가 사라지는 게 아니라 9-Layer Agentic Stack의 L3 한 층이 되며, 가치와 경쟁은 L5 오케스트레이션·L8 신뢰·L9 거버넌스로 이동한다고 강조합니다. 핵심 원칙은 'LLM이 LLM을 믿지 않게 한다'이며, Trust Layer 4축(Identity·Authorization·Audit·Settlement)과 Know → Act → Orchestrate 3단계 AX 로드맵을 제시했습니다.">
-      <div class="slide-header">
+    <section class="slide" data-title="윤석빈 (2/2): 계약 갱신 6단계 사례 · Trust Layer 4축 · Know→Act→Orchestrate" data-time="2분" data-notes="앞에서 본 9개 레이어가 실제 기업 업무에서 어떻게 맞물리는지 '협력사 계약 갱신 검토' 6단계 사례로 보겠습니다. ① ERP 조회(L4·MCP) → ② 계약 원문 검색(L3·RAG) → ③ 법무 에이전트 위임(L7·A2A) → ④ 정책 엔진 검증(L5) → ⑤ 팀장 승인(Human) → ⑥ 서명 로그 기록(L8)입니다. RAG는 6단계 중 하나지만, 이 하나가 틀리면 나머지 다섯도 무너집니다. 이를 지탱하는 Trust Layer 4대 필러(Identity·Authorization·Audit·Settlement)와 Know → Act → Orchestrate 3단계 AX 로드맵, 그리고 'LLM이 LLM을 믿지 않게 한다'는 원칙이 핵심입니다.">
+      <div class="slide-header" style="margin-bottom:9px;">
         <div>
-          <div class="kicker-row"><span class="kicker p2">Part 2 · 윤석빈</span><span class="kicker step-badge">2 / 2 · 스택 &amp; 거버넌스</span></div>
-          <h1 class="slide-title">9-Layer 스택 · Trust Layer 4축 · Know→Act→Orchestrate</h1>
+          <div class="kicker-row"><span class="kicker p2">Part 2 · 윤석빈</span><span class="kicker step-badge">2 / 2 · 실전 사례 &amp; 신뢰·로드맵</span></div>
+          <h1 class="slide-title">“RAG는 답을 주고, 오케스트레이션은 일을 끝낸다” — 사례 &amp; Trust Layer</h1>
         </div>
         <div class="speaker-pill">
           <strong>윤석빈</strong> · Trust Connector 대표 / 서강대 교수
-          <span class="talk-name">RAG를 넘어 AI 오케스트레이션과 신뢰 인프라로</span>
+          <span class="talk-name">End-to-End 6단계 사례 · Trust Layer 4축 · 3단계 AX</span>
         </div>
       </div>
-      <div class="slide-body">
-        <div style="font-size:12px; font-weight:750; color:var(--p2);">9-Layer Agentic Stack — “RAG는 사라지지 않고 스택의 한 층(L3)이 된다. 경쟁은 L5~L9에서 벌어진다.”</div>
-        <div class="stack-row">
-          <div class="stack-box"><strong>L1</strong>인프라<br/>GPU·클라우드</div>
-          <div class="stack-box"><strong>L2</strong>LLM<br/>교체 용이</div>
-          <div class="stack-box hi-p1"><strong>L3</strong>데이터·RAG<br/>필수 토대</div>
-          <div class="stack-box hi-p2"><strong>L4</strong>도구 표준<br/>MCP(1만+)</div>
-          <div class="stack-box hi-p2"><strong>L5</strong>오케스트레이션<br/>라우팅·검증</div>
-          <div class="stack-box"><strong>L6</strong>에이전트<br/>계획·메모리</div>
-          <div class="stack-box hi-p2"><strong>L7</strong>협업<br/>A2A 위임</div>
-          <div class="stack-box hi-p2"><strong>L8</strong>신뢰·보안<br/>Trust Layer</div>
-          <div class="stack-box hi-p2"><strong>L9</strong>거버넌스<br/>규제 대응</div>
+      <div class="slide-body" style="gap:10px;">
+        <div class="card p2-tint" style="padding:11px 15px; gap:6px; flex-shrink:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="color:var(--p2); font-size:13.8px;">사례 — 협력사 계약 갱신 검토 End-to-End 6단계 (9-Layer 실전 매핑)</h3>
+            <span style="font-size:11px; color:#312E81; font-weight:700;">RAG 진화: Naive → Advanced → Agentic → AI Orchestration</span>
+          </div>
+          <div class="flow-row" style="gap:7px;">
+            <div class="card" style="flex:1; padding:8px 9px;"><strong style="font-size:11.5px;">① 조회 (L4)</strong><p style="font-size:11px; line-height:1.35;">ERP·SQL(MCP)로 만료 계약·실적 조회</p></div>
+            <div class="flow-arrow" style="font-size:15px;">→</div>
+            <div class="card p1-tint" style="flex:1; padding:8px 9px; border-width:2px;"><strong style="font-size:11.5px; color:var(--p1);">② 검색 (L3·RAG)</strong><p style="font-size:11px; line-height:1.35;">계약 원문 자동갱신·단가 조항 추출</p></div>
+            <div class="flow-arrow" style="font-size:15px;">→</div>
+            <div class="card" style="flex:1; padding:8px 9px;"><strong style="font-size:11.5px;">③ 위임 (L7)</strong><p style="font-size:11px; line-height:1.35;">법무 에이전트(A2A)에 리스크 검토 위임</p></div>
+            <div class="flow-arrow" style="font-size:15px;">→</div>
+            <div class="card" style="flex:1; padding:8px 9px;"><strong style="font-size:11.5px;">④ 검증 (L5)</strong><p style="font-size:11px; line-height:1.35;">정책 엔진으로 근거·구매 규정 검사</p></div>
+            <div class="flow-arrow" style="font-size:15px;">→</div>
+            <div class="card amber-tint" style="flex:1; padding:8px 9px;"><strong style="font-size:11.5px; color:var(--amber);">⑤ 승인 (Human)</strong><p style="font-size:11px; line-height:1.35;">담당자·팀장 최종 결재 (비가역 앞)</p></div>
+            <div class="flow-arrow" style="font-size:15px;">→</div>
+            <div class="card" style="flex:1; padding:8px 9px;"><strong style="font-size:11.5px;">⑥ 기록 (L8)</strong><p style="font-size:11px; line-height:1.35;">주체·행위·근거를 서명 로그로 기록</p></div>
+          </div>
+          <p style="font-size:11.8px; color:#312E81;"><strong>핵심:</strong> RAG(L3)는 6단계 중 단 1단계에 불과하지만, <strong>그 하나가 틀리면 나머지 다섯 단계도 모두 틀린다.</strong></p>
         </div>
 
-        <div class="grid-2" style="flex:1;">
-          <div class="card p2-tint">
-            <h3 style="color:var(--p2);">Trust Layer (L8) 4대 필러</h3>
-            <ul>
-              <li><strong>① Identity (신원)</strong>: 비인간 에이전트 검증 신원 (<code>DID · VC · ERC-8004</code>)</li>
-              <li><strong>② Authorization (권한)</strong>: Zero Trust(<em>"Never Trust, Always Verify"</em>), 최소 권한 &amp; <strong>JIT 위임 토큰</strong></li>
-              <li><strong>③ Audit (감사)</strong>: 누가·무엇을·왜·어떤 근거로 실행했는지 <strong>서명된 실행 로그</strong></li>
-              <li><strong>④ Settlement (정산)</strong>: 에이전트 간 호출·거래 자동 정산 (<code>x402</code> · 스테이블코인)</li>
+        <div class="grid-2" style="flex:1; gap:12px;">
+          <div class="card p2-tint" style="padding:12px 15px; gap:5px;">
+            <h3 style="color:var(--p2); font-size:13.8px;">Trust Layer (L8) 4대 필러</h3>
+            <ul style="gap:4px;">
+              <li style="font-size:11.8px; line-height:1.42;"><strong>① Identity (신원)</strong>: 비인간 에이전트 검증 신원 (<code>DID · VC · ERC-8004</code>)</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>② Authorization (권한)</strong>: Zero Trust(<em>"Never Trust, Always Verify"</em>), 최소 권한 &amp; <strong>JIT 위임 토큰</strong></li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>③ Audit (감사)</strong>: 누가·무엇을·왜·어떤 근거로 실행했는지 <strong>서명된 실행 로그</strong></li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>④ Settlement (정산)</strong>: 에이전트 간 호출·거래 자동 정산 (<code>x402</code> · 스테이블코인)</li>
             </ul>
           </div>
-          <div class="card p1-tint">
-            <h3 style="color:var(--p1);">단계적 AX 로드맵: Know → Act → Orchestrate</h3>
-            <ul>
-              <li><strong>Phase 1 · Know</strong>: 문서·권한 메타데이터 정비, AutoRAG 평가셋, grep·벡터·SQL 도구 추상화</li>
-              <li><strong>Phase 2 · Act</strong>: 반복 업무 1개를 <strong>읽기 → 초안 → 승인 후 실행</strong> 순으로 권한 점진 확대</li>
-              <li><strong>Phase 3 · Orchestrate</strong>: MCP·A2A 다중 연결, 권한·감사·비용 한도를 <strong>Policy-as-Code</strong>로 자동화</li>
+          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
+            <h3 style="color:var(--p1); font-size:13.8px;">단계적 AX 로드맵: Know → Act → Orchestrate</h3>
+            <ul style="gap:4px;">
+              <li style="font-size:11.8px; line-height:1.42;"><strong>Phase 1 · Know</strong>: 문서·권한 메타데이터 정비, AutoRAG 평가셋, grep·벡터·SQL 도구 추상화</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>Phase 2 · Act</strong>: 반복 업무 1개를 <strong>읽기 → 초안 → 승인 후 실행</strong> 순으로 권한 점진 확대</li>
+              <li style="font-size:11.8px; line-height:1.42;"><strong>Phase 3 · Orchestrate</strong>: MCP·A2A 다중 연결, 권한·감사·비용 한도를 <strong>Policy-as-Code</strong>로 자동화</li>
             </ul>
           </div>
         </div>
 
-        <div class="callout p2">
+        <div class="callout p2" style="padding:9px 15px; font-size:12.3px;">
           <span class="badge">PRINCIPLE</span>
           <span><strong>“LLM이 LLM을 믿지 않게 한다.”</strong> 근거·정책 규칙·테스트로 확인하고, 돌이킬 수 없는 행동(발송·결재) 앞에는 반드시 <strong>사람의 승인</strong>을 둔다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 9-Layer 스택 · Trust Layer · 3단계 AX</span><span>14 / 25</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 6단계 사례 · Trust Layer · 3단계 AX</span><span>14 / 25</span></div>
     </section>
 
     <!-- ==================== SLIDE 15 (류승인 1/2) ==================== -->
