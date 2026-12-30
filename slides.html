@@ -586,6 +586,112 @@
   .ov-num { font-size: 10.5px; color: #94A3B8; font-weight: 700; margin-bottom: 3px; }
   .ov-title { font-size: 12px; font-weight: 700; line-height: 1.35; }
 
+  /* Slide 6 causality & scannable keyword cards */
+  .s6-why {
+    font-size: 10.9px;
+    line-height: 1.38;
+    padding: 5.5px 9px;
+    border-radius: 7px;
+    background: #F1F5F9;
+    border-left: 3px solid #64748B;
+    color: #334155;
+  }
+  .s6-why.p1 {
+    background: #E6FAF7;
+    border-left-color: var(--p1);
+    color: #115E59;
+  }
+  .s6-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.8px;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+  }
+  .s6-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .s6-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  .s6-card-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+  }
+  .s6-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 850;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .s6-num.rose { background: var(--rose); }
+  .s6-num.amber { background: var(--amber); }
+  .s6-num.p2 { background: var(--p2); }
+  .s6-tag {
+    font-size: 10.2px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .s6-tag.rose { background: #FFE4E6; color: #BE123C; }
+  .s6-tag.amber { background: #FEF3C7; color: #B45309; }
+  .s6-tag.p2 { background: #E0E7FF; color: #3730A3; }
+  .s6-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .s6-kv {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .s6-kw {
+    display: inline-block;
+    text-align: center;
+    font-size: 10.8px;
+    font-weight: 800;
+    padding: 2.5px 6px;
+    border-radius: 6px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .s6-kw.rose { background: #FFE4E6; color: #9F1239; border: 1px solid #FECDD3; }
+  .s6-kw.amber { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+  .s6-kw.p2 { background: #E0E7FF; color: #3730A3; border: 1px solid #C7D2FE; }
+  .s6-desc {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    letter-spacing: -0.01em;
+  }
+  .s6-desc strong { color: var(--text-main); font-weight: 750; }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -909,58 +1015,81 @@
           <span class="talk-name">코드에서는 잘 통하는 grep, 왜 기업 문서에서는 안 통할까?</span>
         </div>
       </div>
-      <div class="slide-body" style="gap:9px;">
-        <div class="grid-2" style="flex:0 0 auto; gap:11px;">
-          <div class="card" style="padding:9px 14px; gap:3px;">
-            <h3 style="font-size:13.2px;">Claude Code가 RAG를 걷어낸 3가지 이유</h3>
+      <div class="slide-body" style="gap:8px;">
+        <div class="flow-row" style="flex:0 0 auto; gap:9px;">
+          <div class="card" style="flex:1; padding:9px 13px; gap:5px;">
+            <h3 style="font-size:13.2px;"><span class="kicker neutral" style="padding:2px 7px; font-size:10px;">발단</span> Claude Code가 RAG를 걷어낸 3가지 이유</h3>
+            <div class="s6-why"><strong>왜 이 얘기가 나왔나?</strong> 프론티어 모델 성장 + 초기엔 로컬 RAG를 쓰던 코딩 에이전트가 <code>grep</code> 중심 Agentic Search로 전환하자 <strong>“RAG는 죽었다(RAG is Dead)”</strong> 논쟁이 촉발됨</div>
             <ul style="gap:2.5px;">
-              <li style="font-size:11.3px; line-height:1.38;"><strong>① 극도의 변경 속도</strong>: 하루 <strong>수천 개 PR</strong> 머지·리뷰 → 매번 Vector DB 재인덱싱 공수 과다</li>
-              <li style="font-size:11.3px; line-height:1.38;"><strong>② 빠른 노후화(Staleness)</strong>: 색인 데이터가 금방 낡아 최신 코드 상태와 불일치</li>
-              <li style="font-size:11.3px; line-height:1.38;"><strong>③ 운영 부담(Overhead)</strong>: LLM·임베딩·Vector DB 유지 대신 런타임 <code>grep</code>+검증 반복이 효율적</li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>① 극도의 변경 속도</strong>: 하루 <strong>수천 개 PR</strong> 머지 → 매번 Vector DB 재인덱싱 공수 과다</li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>② 빠른 노후화(Staleness)</strong>: 색인 데이터가 금방 낡아 최신 코드 상태와 불일치</li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>③ 운영 부담(Overhead)</strong>: Vector DB 유지 대신 런타임 <code>grep</code>+수정·검증 반복이 효율적</li>
             </ul>
           </div>
-          <div class="card p1-tint" style="padding:9px 14px; gap:3px;">
-            <h3 style="font-size:13.2px; color:var(--p1);">반례 &amp; 본질: “언제, 어떻게 찾느냐의 차이”</h3>
+          <div class="flow-arrow" style="font-size:16px; color:var(--p1);">→</div>
+          <div class="card p1-tint" style="flex:1; padding:9px 13px; gap:5px;">
+            <h3 style="font-size:13.2px; color:var(--p1);"><span class="kicker p1" style="padding:2px 7px; font-size:10px;">반박 &amp; 본질</span> “언제, 어떻게 찾느냐의 차이”</h3>
+            <div class="s6-why p1"><strong>왜 반례를 들었나?</strong> <em>“Claude Code가 뺐으니 RAG는 끝났다”</em>는 <strong>과도한 일반화를 반박</strong> — 규모가 커지면 코드·앱 영역 안에서도 RAG를 버리지 못함을 입증</div>
             <ul style="gap:2.5px;">
-              <li style="font-size:11.3px; line-height:1.38;"><strong>Cursor</strong>: 대형 코드베이스에선 프론티어 모델도 <strong>시맨틱 서치 병행</strong>이 우수함을 검증</li>
-              <li style="font-size:11.3px; line-height:1.38;"><strong>Claude Projects</strong>: 파일 1~2개는 통독하지만, <strong>수백~수천 개</strong> 유입 시 뒤에서 <strong>RAG 자동 가동</strong></li>
-              <li style="font-size:11.3px; line-height:1.38;"><strong>핵심 관점</strong>: 이분법이 아닌 <strong>런타임 탐색(코드) vs 인입 시점 사전 처리(기업 문서)</strong>의 선택</li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>반례 ① Cursor</strong>: 대형 코드베이스에선 프론티어 모델도 <strong>시맨틱 서치 병행</strong>이 우수함을 검증</li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>반례 ② Claude Projects</strong>: 파일 1~2개는 통독하지만 <strong>수백~수천 개</strong> 유입 시 뒤에서 <strong>RAG 자동 가동</strong></li>
+              <li style="font-size:11.2px; line-height:1.36;"><strong>인과적 결론</strong>: 이분법이 아닌 <strong>런타임(코드) vs 사전 처리(기업 문서)</strong> 선택 → 아래 4대 실패 원인 직결</li>
             </ul>
           </div>
         </div>
 
-        <div class="grid-2" style="flex:1; gap:10px;">
-          <div class="card rose-tint" style="padding:11px 14px; gap:4px;">
-            <h3 style="font-size:13.3px; color:var(--rose);">1. 읽히지 않는 비정형 포맷 <span style="font-size:11px; font-weight:600; color:var(--text-muted);">· 바이너리·표·내장 이미지</span></h3>
-            <ul style="gap:3.5px;">
-              <li style="font-size:11.5px; line-height:1.42;"><strong>포맷 혼재</strong>: 순수 텍스트인 코드와 달리 PDF·Excel·PPT·Word 등 사내 포맷이 천차만별</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>표·차트 파괴</strong>: 단순 텍스트 추출 시 병합 표의 행·열 관계와 차트 속 핵심 수치가 손실</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>내장 이미지</strong>: 현장 <strong>엑셀 시트 안에 이미지를 붙여 둔 자료</strong>는 <code>grep</code>으로 아예 검색 불가</li>
-            </ul>
+        <div class="s6-divider">
+          <span class="kicker neutral" style="background:#FFE4E6; color:#BE123C; padding:2px 8px; font-size:10.3px;">왜 기업 문서에선 안 통할까?</span>
+          <span>수천만 건 · 부서별 RBAC 환경에서 <code>grep</code>이 실패하는 4가지 구조적 원인</span>
+        </div>
+
+        <div class="grid-2" style="flex:1; gap:9px;">
+          <div class="card rose-tint" style="padding:10px 14px; gap:6px;">
+            <div class="s6-card-head">
+              <div class="s6-card-title"><span class="s6-num rose">01</span>읽히지 않는 비정형 포맷</div>
+              <span class="s6-tag rose">바이너리 · 구조 파괴</span>
+            </div>
+            <div class="s6-kv-list">
+              <div class="s6-kv"><span class="s6-kw rose">포맷 혼재</span><span class="s6-desc">순수 텍스트인 코드와 달리 <strong>PDF·Excel·PPT·Word</strong>가 뒤섞임</span></div>
+              <div class="s6-kv"><span class="s6-kw rose">표·차트 손실</span><span class="s6-desc">단순 텍스트 추출 시 <strong>병합 표의 행·열 관계</strong>와 <strong>차트 수치</strong> 파괴</span></div>
+              <div class="s6-kv"><span class="s6-kw rose">내장 이미지</span><span class="s6-desc"><strong>엑셀 시트 안에 이미지를 붙인 자료</strong>는 <code>grep</code> 검색 자체 불가</span></div>
+            </div>
           </div>
-          <div class="card rose-tint" style="padding:11px 14px; gap:4px;">
-            <h3 style="font-size:13.3px; color:var(--rose);">2. 거대한 단일 문서 &amp; 엔터프라이즈 규모 <span style="font-size:11px; font-weight:600; color:var(--text-muted);">· 청킹·RBAC 난제</span></h3>
-            <ul style="gap:3.5px;">
-              <li style="font-size:11.5px; line-height:1.42;"><strong>초대형 파일</strong>: <strong>보험 약관 평균 150p+</strong>, 현장 <strong>엑셀 1개가 수백 MB(여는 데만 1분)</strong> 소요</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>청킹·통독 불가</strong>: 방대한 시트·열을 어떤 단위로 자를지 모호하며 런타임 전체 열람 불가</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>규모·권한(RBAC)</strong>: <strong>수천만 건</strong> 문서에 인사·재무 등 부서별 열람 권한 분리까지 필수 적용</li>
-            </ul>
+
+          <div class="card rose-tint" style="padding:10px 14px; gap:6px;">
+            <div class="s6-card-head">
+              <div class="s6-card-title"><span class="s6-num rose">02</span>거대한 단일 문서 &amp; 엔터프라이즈 규모</div>
+              <span class="s6-tag rose">청킹 · RBAC 난제</span>
+            </div>
+            <div class="s6-kv-list">
+              <div class="s6-kv"><span class="s6-kw rose">초대형 파일</span><span class="s6-desc"><strong>보험 약관 150p+</strong>, 현장 <strong>엑셀 1개 수백 MB (여는 데만 1분)</strong></span></div>
+              <div class="s6-kv"><span class="s6-kw rose">청킹·통독 불가</span><span class="s6-desc">방대한 시트·열의 <strong>분할 기준 모호</strong> · 런타임 전체 열람 불가</span></div>
+              <div class="s6-kv"><span class="s6-kw rose">규모 · RBAC</span><span class="s6-desc"><strong>수천만 건</strong> 문서에 인사·재무 등 <strong>부서별 열람 권한 분리</strong> 필수</span></div>
+            </div>
           </div>
-          <div class="card amber-tint" style="padding:11px 14px; gap:4px;">
-            <h3 style="font-size:13.3px; color:var(--amber);">3. 한국어 어휘·동의어·띄어쓰기 <span style="font-size:11px; font-weight:600; color:var(--text-muted);">· 자연어 모호성</span></h3>
-            <ul style="gap:3.5px;">
-              <li style="font-size:11.5px; line-height:1.42;"><strong>용어 불일치</strong>: 코드는 <code>password</code>처럼 심볼이 명료하나 기업 문서는 부서·작성자별 용어가 제각각</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>동의어 실패</strong>: 규정엔 <strong>“연차”</strong>로만 적혀 있는데 직원이 <strong>“휴가 며칠 남았어?”</strong> 질의 시 <code>grep</code> 누락</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>띄어쓰기 민감도</strong>: Query Expansion으로 보완해도 LLM·임베딩 모두 한국어 띄어쓰기에 민감</li>
-            </ul>
+
+          <div class="card amber-tint" style="padding:10px 14px; gap:6px;">
+            <div class="s6-card-head">
+              <div class="s6-card-title"><span class="s6-num amber">03</span>한국어 어휘·동의어·띄어쓰기</div>
+              <span class="s6-tag amber">자연어 모호성</span>
+            </div>
+            <div class="s6-kv-list">
+              <div class="s6-kv"><span class="s6-kw amber">용어 불일치</span><span class="s6-desc">코드(<code>password</code>)와 달리 부서·작성자마다 <strong>용어가 제각각</strong></span></div>
+              <div class="s6-kv"><span class="s6-kw amber">동의어 누락</span><span class="s6-desc">규정엔 <strong>“연차”</strong>, 직원은 <strong>“휴가 며칠?”</strong> 질의 → <code>grep</code> 실패</span></div>
+              <div class="s6-kv"><span class="s6-kw amber">띄어쓰기 민감</span><span class="s6-desc">Query Expansion 보완에도 LLM·임베딩 모두 <strong>띄어쓰기에 민감</strong></span></div>
+            </div>
           </div>
-          <div class="card p2-tint" style="padding:11px 14px; gap:4px;">
-            <h3 style="font-size:13.3px; color:var(--p2);">4. 멀티홉·집계 질의 &amp; Agentic 루프 한계 <span style="font-size:11px; font-weight:600; color:var(--text-muted);">· 저지연·무답 문서</span></h3>
-            <ul style="gap:3.5px;">
-              <li style="font-size:11.5px; line-height:1.42;"><strong>단계 추적(Multi-hop)</strong>: <em>“김**씨 가입 상품 면책 조항?”</em> → 계약서(건강보험 A) 후 약관엔 <strong>‘김**’이 없어 검색 불가</strong></li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>흩어진 정보 누락</strong>: 5개 문서에 흩어진 답을 상위 3개만 가져오면 나머지 2개를 빠뜨리고도 모름</li>
-              <li style="font-size:11.5px; line-height:1.42;"><strong>루프 한계</strong>: 무한 반복은 비용·지연 폭증(기업은 저지연 선호) + <strong>애초에 답 없는 문서</strong> 시 종료 난항</li>
-            </ul>
+
+          <div class="card p2-tint" style="padding:10px 14px; gap:6px;">
+            <div class="s6-card-head">
+              <div class="s6-card-title"><span class="s6-num p2">04</span>멀티홉·집계 질의 &amp; 루프 한계</div>
+              <span class="s6-tag p2">추론 · 저지연 · 무답</span>
+            </div>
+            <div class="s6-kv-list">
+              <div class="s6-kv"><span class="s6-kw p2">멀티홉 단절</span><span class="s6-desc"><em>“김**씨 상품 면책조항?”</em> → 계약서 뒤 <strong>약관엔 ‘김**’ 없어</strong> 단절</span></div>
+              <div class="s6-kv"><span class="s6-kw p2">흩어진 답 누락</span><span class="s6-desc">5개 문서에 흩어진 답 중 <strong>상위 3개만 찾고 2개 누락</strong> 인지 불가</span></div>
+              <div class="s6-kv"><span class="s6-kw p2">루프·무답 한계</span><span class="s6-desc">무한 루프는 <strong>비용·지연 폭증</strong> + <strong>답 없는 문서</strong> 시 종료 난항</span></div>
+            </div>
           </div>
         </div>
       </div>
