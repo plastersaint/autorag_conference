@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>에이전트 시대의 AI와 RAG (19장 심층판) — AutoRAG Conference 2026</title>
+<title>에이전트 시대의 AI와 RAG (17장 심층판) — AutoRAG Conference 2026</title>
 <style>
   :root {
     --bg-app: #0B1120;
@@ -1076,6 +1076,127 @@
     width: fit-content;
   }
 
+  /* Slide 2 balanced overview cards */
+  .s2-part {
+    padding: 18px 20px;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+  .s2-part-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 11px;
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+  }
+  .s2-part-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .s2-part-title {
+    font-size: 17.5px;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+  }
+  .s2-part-q {
+    font-size: 12.6px;
+    line-height: 1.4;
+    color: var(--text-sub);
+    font-weight: 500;
+  }
+  .s2-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-height: 0;
+  }
+  .s2-item {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .s2-item.p1 { border-left: 4px solid var(--p1); }
+  .s2-item.p2 { border-left: 4px solid var(--p2); }
+  .s2-item.unwatched {
+    background: #F8FAFC;
+    border-style: dashed;
+    border-left: 4px dashed #94A3B8;
+  }
+  .s2-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .s2-speaker {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .s2-speaker strong { color: var(--text-main); font-size: 13.5px; font-weight: 800; }
+  .s2-slide-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 750;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #F1F5F9;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .s2-item.p1 .s2-slide-tag { background: #CCFBF1; color: #0F766E; }
+  .s2-item.p2 .s2-slide-tag { background: #E0E7FF; color: #3730A3; }
+  .s2-item-title {
+    font-size: 14.2px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: var(--text-main);
+    letter-spacing: -0.015em;
+  }
+  .s2-item-summary {
+    font-size: 12px;
+    line-height: 1.42;
+    color: var(--text-sub);
+  }
+  .s2-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .s2-chip {
+    font-size: 10.6px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #475569;
+  }
+  .s2-item.p1 .s2-chip { background: #F0FDFA; color: #0F766E; border: 1px solid #99F6E4; }
+  .s2-item.p2 .s2-chip { background: #EEF2FF; color: #3730A3; border: 1px solid #C7D2FE; }
+  .s2-part-foot {
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 11.6px;
+    line-height: 1.4;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .s2-part-foot.p1 { background: #CCFBF1; color: #115E59; }
+  .s2-part-foot.p2 { background: #E0E7FF; color: #312E81; }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -1128,7 +1249,7 @@
               <span class="hero-kw p2">#Know → Act → Orchestrate</span>
               <span class="hero-kw p2">#바이브 코딩 · 공공 AX</span>
               <span class="hero-kw p2">#kordoc · MCP 계층 압축</span>
-              <span class="hero-kw p2">#잠재 공간 충돌 · 덜어냄</span>
+              <span class="hero-kw p2">#공공 AX 4대 조건</span>
             </div>
           </div>
         </div>
@@ -1140,36 +1261,110 @@
     </section>
 
     <!-- ==================== SLIDE 2 ==================== -->
-    <section class="slide" data-title="발표 개요: 6개 발표의 전체 지도" data-time="1분">
-      <div class="slide-header">
+    <section class="slide" data-title="발표 개요: 5개 발표의 전체 지도" data-time="1분">
+      <div class="slide-header" style="margin-bottom:11px;">
         <div>
           <div class="kicker-row"><span class="kicker neutral">Overview</span></div>
-          <h1 class="slide-title">발표 개요: 6개의 발표가 그리는 하나의 지도 (영상별 2장)</h1>
+          <h1 class="slide-title">발표 개요: 5개의 발표가 그리는 하나의 지도 (영상별 2장)</h1>
         </div>
       </div>
       <div class="slide-body">
-        <div class="grid-2">
-          <div class="card p1-tint">
-            <h3 style="color:var(--p1);">Part 1. RAG 기술·실전 경험·트렌드 (3개 세션 · S4–9)</h3>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:2px;">에이전트 시대, 실전 RAG는 무엇에 막히고 어떻게 진화하는가?</p>
-            <ul>
-              <li><strong>이경록</strong> <code>S4–5</code> — 1,000만 청크에서 정답을 찾기 위해 벡터 검색에 grep을 더한 이유</li>
-              <li><strong>남대현</strong> <code>S6–7</code> — 코드에서는 잘 통하는 grep, 왜 기업 문서에서는 안 통할까?</li>
-              <li><del class="unwatched"><strong>정경훈</strong> <code>S8–9</code> — “엄마 이번 주에 넘어진 적 있어?” 홈캠과 카톡에서 답을 찾는 AI</del></li>
-            </ul>
+        <div class="grid-2" style="gap:16px;">
+          <div class="card p1-tint s2-part">
+            <div class="s2-part-head">
+              <div class="s2-part-top">
+                <span class="s2-part-title" style="color:var(--p1);">Part 1. RAG 기술 · 실전 경험 · 트렌드</span>
+                <span class="kicker p1">3개 세션 · S4–9</span>
+              </div>
+              <div class="s2-part-q">에이전트 시대, 실전 RAG는 무엇에 막히고 어떻게 진화하는가?</div>
+            </div>
+            <div class="s2-list">
+              <div class="s2-item p1">
+                <div class="s2-item-top">
+                  <span class="s2-speaker"><strong>이경록</strong> · 브레인크루 대표 (테디노트)</span>
+                  <span class="s2-slide-tag">S4–5</span>
+                </div>
+                <div class="s2-item-title">1,000만 개의 청크에서 정답을 찾기 위해 벡터 검색에 grep을 더한 이유</div>
+                <div class="s2-chips">
+                  <span class="s2-chip">Vector + Grep 하이브리드</span>
+                  <span class="s2-chip">가상 폴더 DB/SQL</span>
+                  <span class="s2-chip">정확도 99%</span>
+                </div>
+              </div>
+              <div class="s2-item p1">
+                <div class="s2-item-top">
+                  <span class="s2-speaker"><strong>남대현</strong> · 업스테이지 Lead SA</span>
+                  <span class="s2-slide-tag">S6–7</span>
+                </div>
+                <div class="s2-item-title">코드에서는 잘 통하는 grep, 왜 기업 문서에서는 안 통할까?</div>
+                <div class="s2-chips">
+                  <span class="s2-chip">Document Parse</span>
+                  <span class="s2-chip">미리 해 두기 4단계</span>
+                  <span class="s2-chip">Studio Ontology</span>
+                </div>
+              </div>
+              <div class="s2-item unwatched">
+                <div class="s2-item-top">
+                  <span class="s2-speaker"><del class="unwatched"><strong>정경훈</strong> · 헬스케어 AI ‘엄마 아빠 괜찮아’</del></span>
+                  <span class="s2-slide-tag">S8–9</span>
+                </div>
+                <div class="s2-item-title"><del class="unwatched">“엄마 이번 주에 넘어진 적 있어?” 홈캠과 카톡에서 답을 찾는 AI</del></div>
+                <div class="s2-chips">
+                  <span class="s2-chip">멀티모달 단일 인덱스</span>
+                  <span class="s2-chip">Self-Correction 원인 추론</span>
+                </div>
+              </div>
+            </div>
+            <div class="s2-part-foot p1">
+              <span><strong>핵심 흐름</strong></span>
+              <span>초대용량 하이브리드 → 기업 문서 사전 처리·온톨로지 → 멀티모달 통합</span>
+            </div>
           </div>
-          <div class="card p2-tint">
-            <h3 style="color:var(--p2);">Part 2. AI 환경의 변화와 특징 (3개 세션 · S11–16)</h3>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:2px;">챗봇에서 에이전트로, 개발·협업·SW의 문법이 어떻게 바뀌는가?</p>
-            <ul>
-              <li><strong>윤석빈</strong> <code>S11–12</code> — 답변은 잘하는데 일은 못하는 AI, 무엇이 부족할까?</li>
-              <li><strong>류승인</strong> <code>S13–14</code> — 코딩을 모르던 구청 공무원이 만든 오픈소스, 100만 다운로드</li>
-              <li><del class="unwatched"><strong>하도윤</strong> <code>S15–16</code> — 더 좋은 AI 영상을 만들기 위해 일부러 화질을 망가뜨린다고?</del></li>
-            </ul>
+
+          <div class="card p2-tint s2-part">
+            <div class="s2-part-head">
+              <div class="s2-part-top">
+                <span class="s2-part-title" style="color:var(--p2);">Part 2. AI 환경의 변화와 특징</span>
+                <span class="kicker p2">2개 세션 · S11–14</span>
+              </div>
+              <div class="s2-part-q">답변하는 챗봇에서 일하는 에이전트로, 기업·공공 AX의 문법이 어떻게 바뀌는가?</div>
+            </div>
+            <div class="s2-list">
+              <div class="s2-item p2">
+                <div class="s2-item-top">
+                  <span class="s2-speaker"><strong>윤석빈</strong> · Trust Connector 대표 / 서강대 교수</span>
+                  <span class="s2-slide-tag">S11–12</span>
+                </div>
+                <div class="s2-item-title">답변은 잘하는데 일은 못하는 AI, 무엇이 부족할까?</div>
+                <div class="s2-item-summary">RAG(L3)는 지식의 토대 — 9-Layer 오케스트레이션(L5)과 Trust Layer(L8), 그리고 3단계 지능화 로드맵이 실제 업무를 끝낸다</div>
+                <div class="s2-chips">
+                  <span class="s2-chip">9-Layer Agentic Stack</span>
+                  <span class="s2-chip">Trust Layer 4축</span>
+                  <span class="s2-chip">Know → Act → Orchestrate</span>
+                </div>
+              </div>
+              <div class="s2-item p2">
+                <div class="s2-item-top">
+                  <span class="s2-speaker"><strong>류승인</strong> · 서울 광진구청 AI 전문관</span>
+                  <span class="s2-slide-tag">S13–14</span>
+                </div>
+                <div class="s2-item-title">코딩을 모르던 구청 공무원이 만든 오픈소스, 100만 다운로드를 넘기다</div>
+                <div class="s2-item-summary">하루 76분 문서 노동에서 출발한 비개발자 바이브 코딩 — PDF 세계 1위 <code>kordoc</code>(128만 DL), 일 221만 호출 MCP와 공공 AX 4조건</div>
+                <div class="s2-chips">
+                  <span class="s2-chip">kordoc 128만 DL</span>
+                  <span class="s2-chip">MCP 86개 툴 계층 압축</span>
+                  <span class="s2-chip">공공 AX 4대 조건</span>
+                </div>
+              </div>
+            </div>
+            <div class="s2-part-foot p2">
+              <span><strong>핵심 흐름</strong></span>
+              <span>엔터프라이즈 오케스트레이션·신뢰 → 실무자 중심 도메인 AX 혁신</span>
+            </div>
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>AutoRAG Conference 2026 심층 정리</span><span>2 / 19</span></div>
+      <div class="slide-footer"><span>AutoRAG Conference 2026 심층 정리</span><span>2 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 3 (PART 1 COVER) ==================== -->
@@ -1228,7 +1423,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. RAG 기술, 실전 경험, 그리고 현재 트렌드</span><span>3 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. RAG 기술, 실전 경험, 그리고 현재 트렌드</span><span>3 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 4 (이경록 1/2) ==================== -->
@@ -1289,7 +1484,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 이경록 (1/2) — 대규모 금융권 RAG 문제 진단</span><span>4 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 이경록 (1/2) — 대규모 금융권 RAG 문제 진단</span><span>4 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 5 (이경록 2/2) ==================== -->
@@ -1371,7 +1566,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 이경록 (2/2) — Multi-step Agentic RAG 아키텍처 &amp; 성과</span><span>5 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 이경록 (2/2) — Multi-step Agentic RAG 아키텍처 &amp; 성과</span><span>5 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 6 (남대현 1/2) ==================== -->
@@ -1464,7 +1659,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 남대현 (1/2) — 코드베이스 vs 기업 비정형 문서</span><span>6 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 남대현 (1/2) — 코드베이스 vs 기업 비정형 문서</span><span>6 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 7 (남대현 2/2) ==================== -->
@@ -1571,7 +1766,7 @@
           <span><em>"RAG는 죽지 않았다."</em> — 듬성듬성해도 <strong>그래프를 ‘찾는 길(캐시)’로 미리 그려 두면</strong> 멀티홉 정답률과 소형 모델 성능이 극적으로 올라간다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Studio Ontology 구축·적용 &amp; 벤치마크</span><span>7 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Studio Ontology 구축·적용 &amp; 벤치마크</span><span>7 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 8 (정경훈 1/2 - 미시청) ==================== -->
@@ -1613,7 +1808,7 @@
           <span>RAG의 영토가 정적인 사내 PDF·규정집에서 <strong>하드웨어·소프트웨어를 아우르는 실시간 생활 멀티모달 데이터</strong>로 넓어지고 있다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 정경훈 (1/2) — 멀티모달 이기종 단일 인덱스 (참고 정리)</span><span>8 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 정경훈 (1/2) — 멀티모달 이기종 단일 인덱스 (참고 정리)</span><span>8 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 9 (정경훈 2/2 - 미시청) ==================== -->
@@ -1676,22 +1871,21 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 정경훈 (2/2) — Self-Correction 원인 추론 (참고 정리)</span><span>9 / 19</span></div>
+      <div class="slide-footer"><span>Part 1. 정경훈 (2/2) — Self-Correction 원인 추론 (참고 정리)</span><span>9 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 10 (PART 2 COVER) ==================== -->
     <section class="slide dark p2-cover" data-title="PART 2: AI 환경의 변화와 특징" data-time="30초">
       <div class="hero-center">
-        <div><span class="kicker dark-p2">PART 02 · 3개 세션 (Slide 11–16)</span></div>
+        <div><span class="kicker dark-p2">PART 02 · 2개 세션 (Slide 11–14)</span></div>
         <h1 class="hero-title" style="font-size:40px; background:linear-gradient(90deg,#FFFFFF 0%,#C7D2FE 60%,#99F6E4 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">AI 환경의 변화와 특징</h1>
-        <p class="hero-sub">답변하는 챗봇에서 일하는 에이전트로 —<br/>개발·협업·조직·소프트웨어의 문법이 바뀌다</p>
-        <div class="grid-3" style="flex:0; margin-top:6px; gap:16px;">
-          <div class="hero-pillar" style="padding:18px;"><div class="tag" style="color:#A5B4FC;">01 · 윤석빈 (S11–12)</div><h4>오케스트레이션</h4><p>91% vs 10% · 9-Layer · Trust Layer 4축 · Know→Act→Orchestrate</p></div>
-          <div class="hero-pillar" style="padding:18px;"><div class="tag" style="color:#A5B4FC;">02 · 류승인 (S13–14)</div><h4>8급의 도메인 AX</h4><p>PDF 세계 1위 kordoc · 일 221만 호출 MCP · AX 4조건</p></div>
-          <div class="hero-pillar" style="padding:18px; border-style:dashed; border-color:rgba(203,213,225,0.35);"><div class="tag" style="color:#94A3B8;"><del class="unwatched">03 · 하도윤 (S15–16)</del></div><h4><del class="unwatched">덜어냄의 미학</del></h4><p>CozyClay 잠재 공간 충돌 · 러프 가이드 · Subtraction</p></div>
+        <p class="hero-sub">답변하는 챗봇에서 일하는 에이전트로 —<br/>엔터프라이즈 오케스트레이션과 실무자 중심 도메인 AX</p>
+        <div class="grid-2" style="flex:0; margin-top:6px; gap:20px;">
+          <div class="hero-pillar" style="padding:22px 24px;"><div class="tag" style="color:#A5B4FC;">01 · 윤석빈 (S11–12)</div><h4 style="font-size:19px;">엔터프라이즈 오케스트레이션 &amp; 신뢰</h4><p style="font-size:13.5px; line-height:1.5;">91% 도입 vs 10% 통제 · 9-Layer Agentic Stack(L1→L9) · Trust Layer 4축 · Know→Act→Orchestrate</p></div>
+          <div class="hero-pillar" style="padding:22px 24px;"><div class="tag" style="color:#A5B4FC;">02 · 류승인 (S13–14)</div><h4 style="font-size:19px;">8급 공무원의 도메인 AX 반란</h4><p style="font-size:13.5px; line-height:1.5;">하루 76분 문서 노동 돌파 · PDF 세계 1위 kordoc(128만 DL) · 일 221만 호출 MCP · 공공 AX 4대 조건</p></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. AI 환경의 변화와 특징</span><span>10 / 19</span></div>
+      <div class="slide-footer"><span>Part 2. AI 환경의 변화와 특징</span><span>10 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 11 (윤석빈 1/2) ==================== -->
@@ -1791,7 +1985,7 @@
           <span>가치는 위층(<strong>L5 오케스트레이션 · L8 신뢰 · L9 거버넌스</strong>)으로 이동한다 — <strong>“스택 전체를 보는 사람이 아키텍트다.”</strong></span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 9-Layer Agentic Stack</span><span>11 / 19</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 9-Layer Agentic Stack</span><span>11 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 12 (윤석빈 2/2) ==================== -->
@@ -1929,7 +2123,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 6단계 사례 · Trust Layer · 3단계 AX</span><span>12 / 19</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 6단계 사례 · Trust Layer · 3단계 AX</span><span>12 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 13 (류승인 1/2) ==================== -->
@@ -1973,7 +2167,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 류승인 (1/2) — 비개발자 공무원의 128만 다운로드 스토리</span><span>13 / 19</span></div>
+      <div class="slide-footer"><span>Part 2. 류승인 (1/2) — 비개발자 공무원의 128만 다운로드 스토리</span><span>13 / 17</span></div>
     </section>
 
     <!-- ==================== SLIDE 14 (류승인 2/2) ==================== -->
@@ -2036,121 +2230,15 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 류승인 (2/2) — AI 엔지니어링 노하우 &amp; 공공 AX 4대 조건</span><span>14 / 19</span></div>
+      <div class="slide-footer"><span>Part 2. 류승인 (2/2) — AI 엔지니어링 노하우 &amp; 공공 AX 4대 조건</span><span>14 / 17</span></div>
     </section>
 
-    <!-- ==================== SLIDE 15 (하도윤 1/2 - 미시청) ==================== -->
-    <section class="slide" data-title="하도윤 (1/2): 왜 일부러 화질을 망가뜨려야 고품질 영상이 나올까? (미시청)" data-time="1분 30초">
-      <div class="slide-header" style="margin-bottom:9px;">
-        <div>
-          <div class="kicker-row">
-            <span class="kicker p2">Part 2 · 하도윤</span>
-            <span class="kicker step-badge">1 / 2 · 잠재 공간 충돌</span>
-            <span class="kicker unwatched-pill">미시청 · 요약 자료 기반 참고 정리</span>
-          </div>
-          <h1 class="slide-title">왜 일부러 화질을 망가뜨려야 고품질 영상이 나올까?</h1>
-        </div>
-        <div class="speaker-pill is-unwatched">
-          <del class="unwatched"><strong>하도윤</strong> · 마커 연구원 / <code>CozyClay</code> 개발자</del>
-          <span class="talk-name"><del class="unwatched">더 좋은 AI 영상을 만들기 위해 일부러 화질을 망가뜨린다고?</del></span>
-        </div>
-      </div>
-      <div class="slide-body" style="gap:10px;">
-        <div class="card p2-tint" style="padding:11px 16px; gap:4px; flex-shrink:0;">
-          <h3 style="color:var(--p2); font-size:13.8px;">배경: 오픈소스 3D 프리비주얼라이제이션(Previs) 툴 <code>CozyClay</code></h3>
-          <p style="font-size:12px; line-height:1.45;">Kling·Veo·MiniMax 등 최신 AI 비디오 모델은 텍스트 프롬프트만으로 <strong>카메라 앵글·캐릭터 동선(Blocking)</strong>을 통제하기 어려움 → 브라우저 3D 공간(MCP 서버·터미널 에이전트 연동)에서 구도를 잡고 키프레임 팩·깊이/노멀 패스 가이드로 넘기는 워크플로 구축</p>
-        </div>
-
-        <div class="grid-2" style="flex:1; gap:12px;">
-          <div class="card rose-tint" style="padding:13px 16px; gap:6px;">
-            <h3 style="color:var(--rose); font-size:14px;">✗ 과잉 정밀 3D 가이드 → 잠재 공간(Latent Space) 충돌</h3>
-            <ul style="gap:5.5px;">
-              <li style="font-size:12px; line-height:1.45;"><strong>인간 직관의 함정</strong>: <em>"3D 뼈대와 경계선을 더 선명하고 정교하게 그려 줄수록 영상 품질이 좋아질 것"</em>이라는 가정으로 시작</li>
-              <li style="font-size:12px; line-height:1.45;"><strong>내부 충돌 메커니즘</strong>: 비디오 디퓨전 모델이 입력된 세밀한 선과 경계를 픽셀 단위로 과도하게 해석·고정하려다 <strong>잠재 공간에서 충돌(Collision)</strong> 발생</li>
-              <li style="font-size:12px; line-height:1.45;"><strong>출력 부작용</strong>: 질감이 깨지고 형태가 뒤틀리는 <strong>시각적 노이즈·아티팩트(일그러짐) 폭증</strong> 및 부자연스러운 모션 유발</li>
-              <li style="font-size:12px; line-height:1.45;"><strong>근본 원인</strong>: 모델이 스스로 채워 넣을 표현의 자유도를 과잉 제약으로 막아버림</li>
-            </ul>
-          </div>
-          <div class="card p1-tint" style="padding:13px 16px; gap:6px;">
-            <h3 style="color:var(--p1); font-size:14px;">✓ 의도적 화질 저하 → 러프 가이드(Rough Guide) 해법</h3>
-            <ul style="gap:5.5px;">
-              <li style="font-size:12px; line-height:1.45;"><strong>의도적 열화 기법</strong>: 3D 가이드의 디테일을 과감히 뭉개는 <strong>Greybox(회색 상자) + 가우시안 블러(Blur) / 모자이크</strong> 필터 적용</li>
-              <li style="font-size:12px; line-height:1.45;"><strong>충돌 해소 원리</strong>: 불필요한 세부 경계를 지우고 <strong>핵심 구도·동선 의도</strong>만 흐릿하게 전달 → 잠재 공간 충돌이 즉각 해소</li>
-              <li style="font-size:12px; line-height:1.45;"><strong>출력 결과</strong>: 디퓨전 모델 본연의 생성·질감 복원 능력이 살아나며 훨씬 자연스러운 <strong>고품질 영상 완성</strong></li>
-              <li style="font-size:12px; line-height:1.45;"><strong>소통 원칙</strong>: <em>"모델이 잘하는 영역은 비워 두고, 꼭 필요한 구조적 의도만 추상화해 넘겨라"</em></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer"><span>Part 2. 하도윤 (1/2) — CozyClay &amp; 잠재 공간 충돌 (참고 정리)</span><span>15 / 19</span></div>
-    </section>
-
-    <!-- ==================== SLIDE 16 (하도윤 2/2 - 미시청) ==================== -->
-    <section class="slide" data-title="하도윤 (2/2): 에이전트 설계로의 확장 — '덜어냄'의 엔지니어링 (미시청)" data-time="1분 30초">
-      <div class="slide-header" style="margin-bottom:9px;">
-        <div>
-          <div class="kicker-row">
-            <span class="kicker p2">Part 2 · 하도윤</span>
-            <span class="kicker step-badge">2 / 2 · 덜어냄의 원칙</span>
-            <span class="kicker unwatched-pill">미시청 · 요약 자료 기반 참고 정리</span>
-          </div>
-          <h1 class="slide-title">에이전트 설계로의 확장 — ‘덜어냄(Subtraction)’의 엔지니어링</h1>
-        </div>
-        <div class="speaker-pill is-unwatched">
-          <del class="unwatched"><strong>하도윤</strong> · 마커 연구원 / <code>CozyClay</code> 개발자</del>
-          <span class="talk-name"><del class="unwatched">과잉 통제를 넘어 모델과 제대로 소통하는 추상화와 절제</del></span>
-        </div>
-      </div>
-      <div class="slide-body" style="gap:10px;">
-        <div class="card" style="padding:11px 16px; gap:4px; flex-shrink:0;">
-          <h3 style="font-size:13.8px;">에이전트·프롬프트 설계의 똑같은 함정: 과잉 통제 (Over-specification)</h3>
-          <p style="font-size:12px; line-height:1.45;">성능이 안 나올 때마다 시스템 프롬프트에 예외 규칙을 50줄씩 덧붙이고 API 도구를 수십 개씩 매달면? → 비디오 모델의 잠재 공간 충돌처럼 <strong>지침 간 모순 · 도구 오호출 · 컨텍스트 오염 · 토큰/지연 폭증</strong>으로 직결</p>
-        </div>
-
-        <div class="grid-3" style="flex:1; gap:11px;">
-          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
-            <span class="kicker p1" style="width:fit-content;">수렴 사례 1 · Part 1</span>
-            <h3 style="font-size:13.8px;">이경록 (One-shot 60개 폐기)</h3>
-            <ul style="gap:4.5px;">
-              <li style="font-size:11.8px; line-height:1.43;"><strong>과잉 시도</strong>: <em>"1M 컨텍스트니 Top-K 60개를 한 번에 넣자"</em></li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>충돌 결과</strong>: 유사 노이즈 혼입 → Precision 급락·오픈 모델 환각 폭증</li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>덜어냄 해법</strong>: <code>glob</code> 압축 + 소량 단계 수집으로 노이즈 제거 → <strong>Precision 91% · 정확도 99%</strong></li>
-            </ul>
-          </div>
-          <div class="card p2-tint" style="padding:12px 15px; gap:5px;">
-            <span class="kicker p2" style="width:fit-content;">수렴 사례 2 · Part 2</span>
-            <h3 style="font-size:13.8px;">류승인 (MCP 86개 툴 압축)</h3>
-            <ul style="gap:4.5px;">
-              <li style="font-size:11.8px; line-height:1.43;"><strong>과잉 시도</strong>: 모든 법령 API <strong>86개 툴 명세</strong>를 전부 노출</li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>충돌 결과</strong>: 질문 3개에 Pro 주간 한도 소진·호출 혼란</li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>덜어냄 해법</strong>: 기능별 <strong>계층형 레이어로 압축</strong> → 로컬 경량 <strong>Ollama</strong>까지 매끄럽게 구동</li>
-            </ul>
-          </div>
-          <div class="card p1-tint" style="padding:12px 15px; gap:5px;">
-            <span class="kicker p1" style="width:fit-content;">수렴 사례 3 · Part 1</span>
-            <h3 style="font-size:13.8px;">남대현 (하위 교체 &amp; 최소 규칙)</h3>
-            <ul style="gap:4.5px;">
-              <li style="font-size:11.8px; line-height:1.43;"><strong>과잉 시도</strong>: 그래프 청크를 뒤에 덧붙이고 몇 달씩 완벽한 수작업 온톨로지 설계</li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>충돌 결과</strong>: 덧붙임은 정답률 그대로인데 <strong>토큰만 28~60% 폭증</strong>·확산 불가</li>
-              <li style="font-size:11.8px; line-height:1.43;"><strong>덜어냄 해법</strong>: <strong>하위 10개 교체(Swap)</strong> + 자동 생성 후 규칙 <strong>3~20개만 다듬기</strong> → 멀티홉 <strong>15→90점</strong></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="callout p2" style="padding:9px 15px; font-size:12.3px;">
-          <span class="badge">SUBTRACTION</span>
-          <span>AI 최적화의 본질은 <strong>“무엇을 더 추가할까”</strong>가 아니라 <strong>“모델과 충돌하는 무엇을 과감히 지울까(Subtraction)”</strong>에 있다.</span>
-        </div>
-      </div>
-      <div class="slide-footer"><span>Part 2. 하도윤 (2/2) — 덜어냄의 엔지니어링 (참고 정리)</span><span>16 / 19</span></div>
-    </section>
-
-    <!-- ==================== SLIDE 17 (SYNTHESIS) ==================== -->
+    <!-- ==================== SLIDE 15 (SYNTHESIS) ==================== -->
     <section class="slide" data-title="핵심 종합: 실전 AI·RAG 5대 설계 원칙" data-time="1분 40초">
       <div class="slide-header" style="margin-bottom:9px;">
         <div>
           <div class="kicker-row"><span class="kicker neutral">Synthesis</span></div>
-          <h1 class="slide-title">핵심 종합: 6개의 발표가 수렴하는 실전 AI·RAG 5대 원칙</h1>
+          <h1 class="slide-title">핵심 종합: 5개의 발표가 수렴하는 실전 AI·RAG 5대 원칙</h1>
         </div>
       </div>
       <div class="slide-body">
@@ -2177,13 +2265,13 @@
           </div>
           <div class="card p2-tint" style="padding:12px 13px; gap:6px;">
             <div class="kpi-num" style="color:var(--p2); font-size:21px;">03</div>
-            <h3 style="font-size:13.5px;">Subtraction &amp; Discipline</h3>
+            <h3 style="font-size:13.5px;">Context &amp; Tool Discipline</h3>
             <ul style="padding-left:14px; gap:5px;">
-              <li style="font-size:11.3px; line-height:1.42;">과잉 청크·과잉 툴·과잉 제어를 덜어내고 <strong>모델이 잘할 수 있는 핵심 의도·구조만 전달</strong></li>
+              <li style="font-size:11.3px; line-height:1.42;">과잉 청크·과잉 툴을 줄이고 <strong>정밀한 소량 근거와 계층형 도구 구조</strong>로 효율 극대화</li>
               <li style="font-size:11.3px; line-height:1.42;"><strong>근거</strong>: 86개 툴 계층 압축 · One-shot 60개 폐기 · 하위 Swap</li>
-              <li style="font-size:11.3px; line-height:1.42;"><strong>체크</strong>: <em>"무엇을 지울까"</em>를 먼저 설계</li>
+              <li style="font-size:11.3px; line-height:1.42;"><strong>체크</strong>: 컨텍스트 노이즈·토큰 효율 우선 점검</li>
             </ul>
-            <p style="margin-top:auto; font-size:10.5px; color:var(--text-muted); border-top:1px solid #E0E7FF; padding-top:6px;">이경록 · 남대현 · 류승인 · <del class="unwatched">하도윤</del></p>
+            <p style="margin-top:auto; font-size:10.5px; color:var(--text-muted); border-top:1px solid #E0E7FF; padding-top:6px;">이경록 · 남대현 · 류승인</p>
           </div>
           <div class="card p2-tint" style="padding:12px 13px; gap:6px;">
             <div class="kpi-num" style="color:var(--p2); font-size:21px;">04</div>
@@ -2207,10 +2295,10 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>종합 인사이트</span><span>17 / 19</span></div>
+      <div class="slide-footer"><span>종합 인사이트</span><span>15 / 17</span></div>
     </section>
 
-    <!-- ==================== SLIDE 18 (ACTION PLAN) ==================== -->
+    <!-- ==================== SLIDE 16 (ACTION PLAN) ==================== -->
     <section class="slide" data-title="우리 조직을 위한 3단계 실행 로드맵" data-time="1분 40초">
       <div class="slide-header" style="margin-bottom:9px;">
         <div>
@@ -2267,15 +2355,15 @@
           <span>내일 당장 점검할 두 가지: <strong>① 우리 RAG의 사내 문서 파싱 결과는 깨지지 않았는가? ② 검색·실행을 검증할 평가셋과 사람 승인 게이트가 있는가?</strong></span>
         </div>
       </div>
-      <div class="slide-footer"><span>실행 로드맵</span><span>18 / 19</span></div>
+      <div class="slide-footer"><span>실행 로드맵</span><span>16 / 17</span></div>
     </section>
 
-    <!-- ==================== SLIDE 19 (REFERENCES) ==================== -->
-    <section class="slide" data-title="참고 발표 영상 6선 & Q&A" data-time="40초">
+    <!-- ==================== SLIDE 17 (REFERENCES) ==================== -->
+    <section class="slide" data-title="참고 발표 영상 5선 & Q&A" data-time="40초">
       <div class="slide-header" style="margin-bottom:8px;">
         <div>
           <div class="kicker-row"><span class="kicker neutral">References &amp; Q&amp;A</span></div>
-          <h1 class="slide-title" style="font-size:23px;">참고 발표 영상 6선 &amp; Q&amp;A</h1>
+          <h1 class="slide-title" style="font-size:23px;">참고 발표 영상 5선 &amp; Q&amp;A</h1>
         </div>
         <div class="speaker-pill" style="background:#0F172A; color:#F8FAFC; border:none;">
           <strong>감사합니다 · Q&amp;A</strong>
@@ -2293,11 +2381,10 @@
             <tr class="row-unwatched"><td><span style="color:#94A3B8;">Part 1</span></td><td><del class="unwatched"><strong>정경훈</strong></del></td><td>S8–9</td><td><del class="unwatched">“엄마 이번 주에 넘어진 적 있어?” 홈캠과 카톡에서 답을 찾는 AI</del><span class="unwatched-tag">미시청</span></td><td><a href="https://www.youtube.com/watch?v=-0oTeWkqFhQ" target="_blank">youtube.com/watch?v=-0oTeWkqFhQ</a></td></tr>
             <tr><td><strong style="color:var(--p2);">Part 2</strong></td><td><strong>윤석빈</strong></td><td>S11–12</td><td>답변은 잘하는데 일은 못하는 AI, 무엇이 부족할까?</td><td><a href="https://www.youtube.com/watch?v=0RJICDvhuE8&t=250s" target="_blank">youtube.com/watch?v=0RJICDvhuE8</a></td></tr>
             <tr><td><strong style="color:var(--p2);">Part 2</strong></td><td><strong>류승인</strong></td><td>S13–14</td><td>코딩을 모르던 구청 공무원이 만든 오픈소스, 100만 다운로드를 넘기다</td><td><a href="https://www.youtube.com/watch?v=aoahIYG-oN0&t=8s" target="_blank">youtube.com/watch?v=aoahIYG-oN0</a></td></tr>
-            <tr class="row-unwatched"><td><span style="color:#94A3B8;">Part 2</span></td><td><del class="unwatched"><strong>하도윤</strong></del></td><td>S15–16</td><td><del class="unwatched">더 좋은 AI 영상을 만들기 위해 일부러 화질을 망가뜨린다고?</del><span class="unwatched-tag">미시청</span></td><td><a href="https://www.youtube.com/watch?v=xmQ4pCThjyk" target="_blank">youtube.com/watch?v=xmQ4pCThjyk</a></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="slide-footer"><span>AutoRAG Conference 2026 발표 6선 심층 정리 · 취소선은 미시청 참고 세션</span><span>19 / 19</span></div>
+      <div class="slide-footer"><span>AutoRAG Conference 2026 발표 5선 심층 정리 · 취소선은 미시청 참고 세션</span><span>17 / 17</span></div>
     </section>
 
   </div>
@@ -2306,7 +2393,7 @@
 <!-- Overview Modal -->
 <div class="overview-modal" id="overviewModal">
   <div style="display:flex; justify-content:space-between; align-items:center; color:#F8FAFC;">
-    <h2 style="font-size:19px;">전체 슬라이드 보기 (19장)</h2>
+    <h2 style="font-size:19px;">전체 슬라이드 보기 (17장)</h2>
     <button onclick="toggleOverview()" style="background:#334155; color:#fff; border:none; border-radius:8px; padding:7px 14px; cursor:pointer; font-weight:700;">닫기 (Esc)</button>
   </div>
   <div class="overview-grid" id="overviewGrid"></div>
@@ -2315,7 +2402,7 @@
 <!-- Bottom Controls -->
 <div class="controls">
   <button onclick="prevSlide()">← 이전</button>
-  <span class="counter" id="counter">1 / 19</span>
+  <span class="counter" id="counter">1 / 17</span>
   <button onclick="nextSlide()">다음 →</button>
   <button onclick="toggleOverview()">목록 (O)</button>
   <button id="fsBtn" onclick="toggleFullscreen()">전체화면 (F)</button>
