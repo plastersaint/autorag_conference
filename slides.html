@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>에이전트 시대의 AI와 RAG (15장 심층판) — AutoRAG Conference 2026</title>
+<title>에이전트 시대의 AI와 RAG (16장 심층판) — AutoRAG Conference 2026</title>
 <style>
   :root {
     --bg-app: #0B1120;
@@ -1197,6 +1197,61 @@
   .s2-part-foot.p1 { background: #CCFBF1; color: #115E59; }
   .s2-part-foot.p2 { background: #E0E7FF; color: #312E81; }
 
+  /* Slide 15 Wrap-up cards */
+  .s15-card {
+    padding: 15px 17px;
+    gap: 9px;
+  }
+  .s15-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+  }
+  .s15-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 850;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+  .s15-num.amber { background: var(--amber); }
+  .s15-num.p1 { background: var(--p1); }
+  .s15-num.p2 { background: var(--p2); }
+  .s15-title {
+    font-size: 14.5px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+  }
+  .s15-block {
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .s15-block-tag {
+    font-size: 10.6px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .s15-block p {
+    font-size: 12px;
+    line-height: 1.48;
+    color: var(--text-sub);
+  }
+  .s15-block p strong { color: var(--text-main); font-weight: 750; }
+  .s15-block a { color: #0F766E; text-decoration: underline; font-weight: 700; }
+
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: #FFFFFF; height: auto; overflow: visible; }
@@ -1364,7 +1419,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>AutoRAG Conference 2026 심층 정리</span><span>2 / 15</span></div>
+      <div class="slide-footer"><span>AutoRAG Conference 2026 심층 정리</span><span>2 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 3 (PART 1 COVER) ==================== -->
@@ -1423,7 +1478,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. RAG 기술, 실전 경험, 그리고 현재 트렌드</span><span>3 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. RAG 기술, 실전 경험, 그리고 현재 트렌드</span><span>3 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 4 (이경록 1/2) ==================== -->
@@ -1484,7 +1539,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 이경록 (1/2) — 대규모 금융권 RAG 문제 진단</span><span>4 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 이경록 (1/2) — 대규모 금융권 RAG 문제 진단</span><span>4 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 5 (이경록 2/2) ==================== -->
@@ -1566,7 +1621,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 이경록 (2/2) — Multi-step Agentic RAG 아키텍처 &amp; 성과</span><span>5 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 이경록 (2/2) — Multi-step Agentic RAG 아키텍처 &amp; 성과</span><span>5 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 6 (남대현 1/2) ==================== -->
@@ -1659,7 +1714,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 남대현 (1/2) — 코드베이스 vs 기업 비정형 문서</span><span>6 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 남대현 (1/2) — 코드베이스 vs 기업 비정형 문서</span><span>6 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 7 (남대현 2/2) ==================== -->
@@ -1766,7 +1821,7 @@
           <span><em>"RAG는 죽지 않았다."</em> — 듬성듬성해도 <strong>그래프를 ‘찾는 길(캐시)’로 미리 그려 두면</strong> 멀티홉 정답률과 소형 모델 성능이 극적으로 올라간다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Studio Ontology 구축·적용 &amp; 벤치마크</span><span>7 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 남대현 (2/2) — Studio Ontology 구축·적용 &amp; 벤치마크</span><span>7 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 8 (정경훈 1/2 - 미시청) ==================== -->
@@ -1808,7 +1863,7 @@
           <span>RAG의 영토가 정적인 사내 PDF·규정집에서 <strong>하드웨어·소프트웨어를 아우르는 실시간 생활 멀티모달 데이터</strong>로 넓어지고 있다.</span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 정경훈 (1/2) — 멀티모달 이기종 단일 인덱스 (참고 정리)</span><span>8 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 정경훈 (1/2) — 멀티모달 이기종 단일 인덱스 (참고 정리)</span><span>8 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 9 (정경훈 2/2 - 미시청) ==================== -->
@@ -1871,7 +1926,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 1. 정경훈 (2/2) — Self-Correction 원인 추론 (참고 정리)</span><span>9 / 15</span></div>
+      <div class="slide-footer"><span>Part 1. 정경훈 (2/2) — Self-Correction 원인 추론 (참고 정리)</span><span>9 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 10 (PART 2 COVER) ==================== -->
@@ -1885,7 +1940,7 @@
           <div class="hero-pillar" style="padding:22px 24px;"><div class="tag" style="color:#A5B4FC;">02 · 류승인 (S13–14)</div><h4 style="font-size:19px;">8급 공무원의 도메인 AX 반란</h4><p style="font-size:13.5px; line-height:1.5;">하루 76분 문서 노동 돌파 · PDF 세계 1위 kordoc(128만 DL) · 일 221만 호출 MCP · 공공 AX 4대 조건</p></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. AI 환경의 변화와 특징</span><span>10 / 15</span></div>
+      <div class="slide-footer"><span>Part 2. AI 환경의 변화와 특징</span><span>10 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 11 (윤석빈 1/2) ==================== -->
@@ -1985,7 +2040,7 @@
           <span>가치는 위층(<strong>L5 오케스트레이션 · L8 신뢰 · L9 거버넌스</strong>)으로 이동한다 — <strong>“스택 전체를 보는 사람이 아키텍트다.”</strong></span>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 9-Layer Agentic Stack</span><span>11 / 15</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (1/2) — 엔터프라이즈 현실 진단 &amp; 9-Layer Agentic Stack</span><span>11 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 12 (윤석빈 2/2) ==================== -->
@@ -2123,7 +2178,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 6단계 사례 · Trust Layer · 3단계 AX</span><span>12 / 15</span></div>
+      <div class="slide-footer"><span>Part 2. 윤석빈 (2/2) — 6단계 사례 · Trust Layer · 3단계 AX</span><span>12 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 13 (류승인 1/2) ==================== -->
@@ -2167,7 +2222,7 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 류승인 (1/2) — 비개발자 공무원의 128만 다운로드 스토리</span><span>13 / 15</span></div>
+      <div class="slide-footer"><span>Part 2. 류승인 (1/2) — 비개발자 공무원의 128만 다운로드 스토리</span><span>13 / 16</span></div>
     </section>
 
     <!-- ==================== SLIDE 14 (류승인 2/2) ==================== -->
@@ -2230,10 +2285,84 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Part 2. 류승인 (2/2) — AI 엔지니어링 노하우 &amp; 공공 AX 4대 조건</span><span>14 / 15</span></div>
+      <div class="slide-footer"><span>Part 2. 류승인 (2/2) — AI 엔지니어링 노하우 &amp; 공공 AX 4대 조건</span><span>14 / 16</span></div>
     </section>
 
-    <!-- ==================== SLIDE 15 (REFERENCES) ==================== -->
+    <!-- ==================== SLIDE 15 (WRAP-UP) ==================== -->
+    <section class="slide" data-title="Wrap-up: 참석 총평 · 핵심 인사이트 · 사내 공유 문화 제안" data-time="2분">
+      <div class="slide-header" style="margin-bottom:10px;">
+        <div>
+          <div class="kicker-row"><span class="kicker neutral">Wrap-up</span></div>
+          <h1 class="slide-title">Wrap-up: 컨퍼런스 총평, 현장에서 얻은 시사점, 그리고 제안</h1>
+        </div>
+      </div>
+      <div class="slide-body" style="gap:10px;">
+        <div class="grid-3" style="flex:1; gap:12px;">
+          <div class="card amber-tint s15-card">
+            <div class="s15-head">
+              <span class="s15-num amber">01</span>
+              <span class="s15-title">컨퍼런스 총평 &amp; 솔직한 후기</span>
+            </div>
+            <div class="s15-block">
+              <span class="s15-block-tag" style="color:var(--amber);">큐레이팅 실패와 행사의 성격</span>
+              <p>이번에는 <strong>이름에 속아 큐레이팅에 실패</strong> — 전반적으로 <a href="https://github.com/Marker-Inc-Korea/AutoRAG" target="_blank">AutoRAG 오픈소스</a>와 이를 활용한 개인용 데스크탑 앱 <a href="https://dazziapp.com/ko/" target="_blank">Dazzi</a> 홍보 차원의 성격이 강했음</p>
+            </div>
+            <div class="s15-block">
+              <span class="s15-block-tag" style="color:var(--amber);">깊이·엔터프라이즈 적용 한계</span>
+              <p>상당수가 자사 오픈소스·앱 발표였고 <strong>세션당 15분 제약</strong>으로 깊이에 한계가 있었으며, 외부 레퍼런스는 <strong>엔터프라이즈 레벨 적용에 한계</strong>가 많음</p>
+            </div>
+            <div class="s15-block" style="margin-top:auto; background:#FFFBEB; border-color:#FDE68A;">
+              <span class="s15-block-tag" style="color:#B45309;">그럼에도 얻은 수확</span>
+              <p>실제 <strong>엔터프라이즈 프로젝트 경험</strong>이 있는 연사들의 유의미한 사례와 RAG 외 <strong>AI 산업·환경 발표</strong>가 적지 않아 유익했음</p>
+            </div>
+          </div>
+
+          <div class="card p1-tint s15-card">
+            <div class="s15-head">
+              <span class="s15-num p1">02</span>
+              <span class="s15-title">기술 · AX 현장의 핵심 시사점</span>
+            </div>
+            <div class="s15-block" style="flex:1; justify-content:center; gap:6px;">
+              <span class="s15-block-tag" style="color:var(--p1);">RAG의 현재: 쇠퇴가 아닌 안정화</span>
+              <p>모델이 발전하면서 RAG의 사용성이 떨어진다기보다, <strong>충분히 쓰기 좋을 만큼 기술이 안정화</strong>된 단계</p>
+              <p>→ 이제는 RAG 기술 자체의 발전 속도보다 <strong>경력자의 도메인 지식을 데이터화하는 데 더 집중</strong>하는 흐름으로 이동</p>
+            </div>
+            <div class="s15-block" style="flex:1; justify-content:center; gap:6px; background:#F0FDFA; border-color:var(--p1-border);">
+              <span class="s15-block-tag" style="color:#0F766E;">AX의 주체: 실무자 주도 · 개발자 지원</span>
+              <p>AX 관련 발표들의 공통 의견은 <strong>개발자가 AX를 주도하는 것이 아니라 실무자가 주도</strong>해야 한다는 점</p>
+              <p>→ 개발자는 실무자가 직접 개발한 Agent를 <strong>유지보수하기 좋은 형태로 다듬어 주는 것</strong>으로 충분함</p>
+            </div>
+          </div>
+
+          <div class="card p2-tint s15-card">
+            <div class="s15-head">
+              <span class="s15-num p2">03</span>
+              <span class="s15-title">트렌드 큐레이팅 &amp; 공유 문화 제안</span>
+            </div>
+            <div class="s15-block">
+              <span class="s15-block-tag" style="color:var(--p2);">사내 트렌드 격차 &amp; 큐레이팅</span>
+              <p><strong>회사 안에서만 보는 기술 트렌드는 항상 두 발짝 정도 늦다</strong> → 매일 새 기술이 쏟아지는 시대일수록 <strong>정보 큐레이팅 능력</strong>이 필수</p>
+            </div>
+            <div class="s15-block">
+              <span class="s15-block-tag" style="color:var(--p2);">라이트한 테크 공유 채널 제안</span>
+              <p>이렇게 자리 잡고 거창하게 공유 세션을 열지 않더라도, <strong>요즘 트렌디한 기술·이슈 테크 뉴스를 라이트하게 공유하는 채널</strong>이 있었으면 좋겠음</p>
+            </div>
+            <div class="s15-block" style="margin-top:auto; background:#EEF2FF; border-color:var(--p2-border);">
+              <span class="s15-block-tag" style="color:#3730A3;">키워드 노출의 힘</span>
+              <p>깊은 내용을 당장 다 모르더라도 <strong>키워드만이라도 지나가다 들어보는 것 그 자체</strong>가 업무와 시야 확장에 큰 도움이 됨</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="padding:10px 16px; font-size:12.6px;">
+          <span class="badge">TAKEAWAY</span>
+          <span><strong>“거창한 공유 세션이 아니어도 좋습니다 — 지나가다 트렌드 키워드 하나라도 접할 수 있는 가벼운 테크 공유 채널을 만들어 보면 어떨까요?”</strong></span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>Wrap-up — 참석 소회 &amp; 사내 공유 문화 제안</span><span>15 / 16</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 16 (REFERENCES) ==================== -->
     <section class="slide" data-title="참고 발표 영상 5선 & Q&A" data-time="40초">
       <div class="slide-header" style="margin-bottom:8px;">
         <div>
@@ -2259,7 +2388,7 @@
           </tbody>
         </table>
       </div>
-      <div class="slide-footer"><span>AutoRAG Conference 2026 발표 5선 심층 정리 · 취소선은 미시청 참고 세션</span><span>15 / 15</span></div>
+      <div class="slide-footer"><span>AutoRAG Conference 2026 발표 5선 심층 정리 · 취소선은 미시청 참고 세션</span><span>16 / 16</span></div>
     </section>
 
   </div>
@@ -2268,7 +2397,7 @@
 <!-- Overview Modal -->
 <div class="overview-modal" id="overviewModal">
   <div style="display:flex; justify-content:space-between; align-items:center; color:#F8FAFC;">
-    <h2 style="font-size:19px;">전체 슬라이드 보기 (15장)</h2>
+    <h2 style="font-size:19px;">전체 슬라이드 보기 (16장)</h2>
     <button onclick="toggleOverview()" style="background:#334155; color:#fff; border:none; border-radius:8px; padding:7px 14px; cursor:pointer; font-weight:700;">닫기 (Esc)</button>
   </div>
   <div class="overview-grid" id="overviewGrid"></div>
@@ -2277,7 +2406,7 @@
 <!-- Bottom Controls -->
 <div class="controls">
   <button onclick="prevSlide()">← 이전</button>
-  <span class="counter" id="counter">1 / 15</span>
+  <span class="counter" id="counter">1 / 16</span>
   <button onclick="nextSlide()">다음 →</button>
   <button onclick="toggleOverview()">목록 (O)</button>
   <button id="fsBtn" onclick="toggleFullscreen()">전체화면 (F)</button>
